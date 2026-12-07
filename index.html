@@ -80,6 +80,7 @@ img[data-img].ok{opacity:1}
 .path.rv .ph img{transform:scale(1.08);transition:transform 1.4s var(--ease),opacity .9s var(--ease)}
 .path.rv.in .ph img{transform:none}
 .path.rv.in:hover .ph img{transform:scale(1.04)}
+@media (max-width:900px){.heroIn .btn-line{background:#fff}.world{transition:opacity .2s linear}}
 @media (max-width:760px){.rv{transform:translateY(16px);transition-duration:1s,1s,.25s;transition-delay:0s}}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
 .w>span{display:inline-block;transform:translateY(112%);animation:rise .9s var(--ease) forwards;animation-delay:calc(var(--i)*70ms + 150ms)}
@@ -339,6 +340,7 @@ dialog::backdrop{background:rgba(15,16,18,.7)}
 /* quem pede menos movimento no sistema vê as cenas paradas */
 .rm .sceneA,.rm .sceneB{height:auto}
 .rm .stage{position:relative;top:0}
+.rm .world{opacity:1!important}
 .rm .hintA{display:none}
 .rm .stepsB li{opacity:1;position:static;transform:none}
 .rm .stepsB{min-height:0}
@@ -856,6 +858,7 @@ dialog::backdrop{background:rgba(15,16,18,.7)}
     A.floor.style.transform='translate3d('+fx.toFixed(1)+'px,'+fy.toFixed(1)+'px,0) rotateX('+rx.toFixed(2)+'deg) rotateZ('+rz.toFixed(2)+'deg) scale('+sc.toFixed(3)+')';
     var o=1-seg(p,.02,.16), hi=$('heroIn');
     hi.style.opacity=o; hi.style.transform='translateY('+(-(1-o)*46).toFixed(1)+'px)'; hi.style.pointerEvents=o<.4?'none':'';
+    if(m){ var wo=(1-o).toFixed(3); if(wo!==A.wo){ A.wo=wo; A.floor.parentNode.style.opacity=wo; } } else if(A.wo!=null){ A.wo=null; A.floor.parentNode.style.opacity=''; }
     $('hintA').style.opacity=1-seg(p,0,.05);
     $('base').style.opacity=seg(p,.05,.2)*.9;
     var n=0;
