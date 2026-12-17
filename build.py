@@ -20,8 +20,8 @@ VERSAO = 'v4 · 17/12'
 CONFIG = {
     'PREVIA': PREVIA,                 # true = botões só mostram a mensagem; nada de pixel nem Google
     'PIXEL_ID': '938436880889147',    # Pixel da Meta da Kasfloor (só liga depois do "Aceitar")
-    'GADS_ID': '',                    # Google Ads: AW-XXXXXXXXX (conta 790-174-7421). Vazio = desligado
-    'GADS_LABEL': '',                 # rótulo da conversão "Botão do WhatsApp". Vazio = só carrega a tag
+    'GADS_ID': 'AW-331300873',        # Google Ads, conta 790-174-7421 (lido em 17/12 em Metas > Conversões). Vazio = desligado
+    'GADS_LABEL': 'FQRyCKeohcwZEImA_Z0B',  # rótulo da conversão "Botão do WhatsApp (2)". Vazio = só carrega a tag
     'FORM_URL': '',                   # endereço do proposta.php (ex.: /proposta.php). Vazio = formulário escondido
 }
 for _k in ('GADS_ID', 'GADS_LABEL', 'FORM_URL'):   # dá para testar sem editar o arquivo: KF_FORM_URL=/proposta.php python3 build.py producao

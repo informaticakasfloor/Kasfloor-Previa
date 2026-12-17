@@ -2,7 +2,7 @@
 window.KF_CFG = {
   "PREVIA": true,
   "PIXEL_ID": "938436880889147",
-  "GADS_ID": "",
-  "GADS_LABEL": "",
+  "GADS_ID": "AW-331300873",
+  "GADS_LABEL": "FQRyCKeohcwZEImA_Z0B",
   "FORM_URL": ""
 };

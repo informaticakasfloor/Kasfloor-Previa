@@ -160,6 +160,9 @@ async def main():
                     await p2.click('.heroIn .js-orc'); await p2.click('.heroIn .js-orc')
                     evs = await p2.evaluate("window.fbq.queue.map(a => a[1])")
                     if evs.count('Contact') != 2 or evs.count('Lead') != 1 or 'Purchase' in evs: falha(pg, f'eventos do pixel errados: {evs}')
+                    if not any('googletagmanager.com/gtag/js?id=AW-' in u for u in fora): falha(pg, 'tag do Google não foi pedida depois do Aceitar')
+                    conv = await p2.evaluate("(window.dataLayer || []).map(a => Array.from(a)).filter(a => a[0] === 'event' && a[1] === 'conversion').map(a => a[2].send_to)")
+                    if len(conv) != 2 or not all(re.match(r'^AW-\d+/[\w-]+$', c or '') for c in conv): falha(pg, f'conversão do Google Ads errada: {conv}')
                     await p2.close()
                     p3 = await c2.new_page(); fora3 = []   # visita seguinte: o Aceitar fica lembrado; e o Recusar também
                     p3.on('request', lambda r: fora3.append(r.url) if 'facebook' in r.url else None)
