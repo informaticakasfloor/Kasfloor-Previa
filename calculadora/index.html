@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de piso de borracha: quantas placas a sua área precisa | Kasfloor (prévia)</title>
+<meta name="description" content="Informe a área, escolha a placa, a espessura e o desenho do piso de borracha. A calculadora mostra a quantidade de placas e envia o pedido pronto ao vendedor da Kasfloor.">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://connect.facebook.net https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.facebook.com https://www.google.com https://www.google.com.br https://googleads.g.doubleclick.net https://www.googletagmanager.com; frame-src https://www.google.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net https://cloudflareinsights.com https://*.on.aws https://*.cloud.run https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#17191B">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Kasfloor">
+<meta property="og:title" content="Calculadora de piso de borracha: quantas placas a sua área precisa | Kasfloor">
+<meta property="og:description" content="Informe a área, escolha a placa, a espessura e o desenho do piso de borracha. A calculadora mostra a quantidade de placas e envia o pedido pronto ao vendedor da Kasfloor.">
+<meta property="og:url" content="https://kasfloor.com.br/calculadora/">
+<meta property="og:image" content="https://kasfloor.com.br/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/archivo-latin.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../css/site.css?v=d6dc195d">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://kasfloor.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Calculadora", "item": "https://kasfloor.com.br/calculadora/"}]}</script>
+<script defer src="../js/config.js?v=656581cf"></script>
+<script defer src="../js/site.js?v=bc37730f"></script>
+<script defer src="../js/sim.js?v=c4f06907"></script>
+<script defer src="../js/calc.js?v=9bb9ddd3"></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="bar" id="bar"></div>
+<div class="proto"><div class="wrap"><span class="tag">Prévia v4 · 17/12</span><span>Não é o site no ar. Os botões mostram a mensagem que vai para o WhatsApp, sem abrir.</span></div></div>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Kasfloor, página inicial"><img src="../img/logo-420.webp" width="420" height="129" alt="Kasfloor. A natureza agradece."></a>
+    <button class="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav" id="burger"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="Navegação principal">
+      <a href="../kit-condominio/">Kit Condomínio</a><a href="../piso-para-escola/">Escolas</a><a href="../piso-para-condominio/">Condomínios</a><a href="../piso-para-academia/">Academias</a><a href="../piso-para-quadra/">Quadras</a><a href="../normas/">Normas</a>
+      <a class="btn btn-acc btn-sm" href="../calculadora/" aria-current="page">Calcular orçamento</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <section class="seg" style="padding-bottom:30px">
+    <div class="wrap" style="display:block">
+      <p class="crumb"><a href="../">Início</a> / Calculadora</p>
+      <span class="eyebrow">Calculadora</span>
+      <h1 style="margin-top:18px;max-width:16ch">Monte o seu orçamento.</h1>
+      <p class="lead">Quatro escolhas e o pedido sai pronto. Nada fica salvo nesta página.</p>
+    </div>
+  </section>
+  <section style="padding-top:10px">
+    <div class="wrap calc">
+      <div>
+        <div class="blk"><h2 ><i>01</i> Onde vai o piso?</h2>
+          <div class="chips" id="cUso" role="group" aria-label="Onde vai o piso">
+            <button class="chip" type="button" data-v="play" aria-pressed="true">Parquinho ou escola</button>
+            <button class="chip" type="button" data-v="cond" aria-pressed="false">Condomínio</button>
+            <button class="chip" type="button" data-v="fit" aria-pressed="false">Academia</button>
+          </div>
+        </div>
+        <div class="blk"><h2 ><i>02</i> Qual é a área?</h2>
+          <div class="row">
+            <label class="fld">Área (m²)<input id="area" inputmode="decimal" placeholder="48"></label>
+            <span class="or">ou</span>
+            <label class="fld">Largura (m)<input id="larg" inputmode="decimal" placeholder="6"></label>
+            <label class="fld">Comprimento (m)<input id="comp" inputmode="decimal" placeholder="8"></label>
+          </div>
+        </div>
+        <div class="blk"><h2 ><i>03</i> Placa e espessura</h2>
+          <div class="chips" id="cPlaca" role="group" aria-label="Tamanho da placa">
+            <button class="chip" type="button" data-v="0.25" aria-pressed="true">50 × 50 cm</button>
+            <button class="chip" type="button" data-v="1" aria-pressed="false">100 × 100 cm</button>
+          </div>
+          <div class="chips" id="cEsp" role="group" aria-label="Espessura"></div>
+          <div id="alturaBox">
+            <p class="hint">Para parquinho, a espessura depende da altura do brinquedo mais alto.</p>
+            <label class="fld" style="margin-top:12px">Brinquedo mais alto
+              <select id="altura" style="width:240px"><option value="">Não sei informar</option><option>até 1 m</option><option>de 1 a 1,5 m</option><option>de 1,5 a 2 m</option><option>acima de 2 m</option></select>
+            </label>
+            <p class="hint" style="margin-top:14px">Com a altura do brinquedo, o vendedor indica a espessura certa.</p>
+          </div>
+        </div>
+        <div class="blk mctl2"><h2 ><i>04</i> Desenho e cores <span style="font:600 14px/1 var(--fb);color:var(--mut)">(opcional)</span></h2>
+          <div class="mview"><div class="mboard" id="cBoard"></div></div>
+          <div class="g"><h3 class="lb">Desenho</h3><div class="chips" id="cPat" role="group" aria-label="Desenho do piso" style="margin-top:0"></div></div>
+          <div class="g gc"><div><h3 class="lb">Cor 1</h3><div class="sws" id="cC1" role="group" aria-label="Cor 1"></div></div><div><h3 class="lb">Cor 2</h3><div class="sws" id="cC2" role="group" aria-label="Cor 2"></div></div><div><h3 class="lb">Cor 3 <small>(opcional)</small></h3><div class="sws" id="cC3" role="group" aria-label="Cor 3, opcional"></div></div></div>
+          <p class="hint">Toque numa placa para trocar só ela. As cores da tela são uma referência e a espessura aparece ampliada.</p>
+        </div>
+      </div>
+      <aside class="res" aria-live="polite" aria-label="Seu pedido">
+        <h2 style="font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc-l);font-weight:800">Seu pedido</h2>
+        <dl>
+          <div><dt>Uso</dt><dd id="rUso">–</dd></div>
+          <div><dt>Área</dt><dd id="rArea">–</dd></div>
+          <div><dt>Placa</dt><dd id="rPlaca">–</dd></div>
+          <div><dt>Desenho</dt><dd id="rDes">–</dd></div>
+        </dl>
+        <div class="total"><b id="rTotal">–</b><span id="rNota">Informe a área para ver a quantidade de placas.</span></div>
+        <a class="btn btn-acc js-orc" data-o="LP-CALC" data-t="Olá! Vim pelo site da Kasfloor e quero um orçamento." href="#" rel="nofollow" id="enviar">Enviar pedido ao vendedor</a>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="../img/logoclaro-420.webp" width="420" height="129" alt="Kasfloor" loading="lazy">
+    <span>© Kasfloor · Rua Marinópolis, 648 – Guarulhos – SP</span>
+    <div class="sp">
+      <a href="https://www.instagram.com/kasfloor_ecopisos/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/Kasfloor.com.br" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.tiktok.com/@kasfloor" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.youtube.com/channel/UCKuqsAz4WZ2JAsDCQA7Ky-Q" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://kasfloor.com.br/politica-de-privacidade/">Política de privacidade</a>
+    </div>
+  </div>
+</footer>
+
+<div id="kfck" role="dialog" aria-label="Aviso de cookies">Usamos cookies da Meta (Facebook e Instagram) e do Google para saber de onde vêm nossos clientes e melhorar os anúncios. <a href="https://kasfloor.com.br/politica-de-privacidade/">Política de privacidade</a><div class="bt"><button type="button" class="sim" id="kfckSim">Aceitar</button><button type="button" class="nao" id="kfckNao">Recusar</button></div></div>
+
+<dialog id="pv" aria-labelledby="pvT"><div class="dlg">
+  <span class="tag">Prévia</span>
+  <h2 id="pvT" style="margin-top:14px;font-size:24px;font-weight:900">No site publicado, este botão abre o WhatsApp de vendas.</h2>
+  <p style="margin-top:10px;color:var(--mut)">A mensagem já sai pronta e a origem fica registrada na planilha do rodízio com o código <code id="pvCode"></code></p>
+  <pre id="pvMsg"></pre>
+  <button class="btn" type="button" id="pvClose">Fechar</button>
+</div></dialog>
+</body>
+</html>

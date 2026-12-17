@@ -1,435 +1,49 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-root="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kasfloor | Pisos de borracha para parquinho, condomínio e academia, direto da fábrica (prévia v3)</title>
+<title>Kasfloor | Pisos de borracha para parquinho, condomínio e academia, direto da fábrica (prévia)</title>
+<meta name="description" content="Fábrica de pisos de borracha em Guarulhos/SP. Placas de 10 a 50 mm para parquinho, escola, condomínio e academia. Monte o desenho, calcule a quantidade e peça o orçamento pelo WhatsApp.">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; frame-src https://www.google.com; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://connect.facebook.net https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.facebook.com https://www.google.com https://www.google.com.br https://googleads.g.doubleclick.net https://www.googletagmanager.com; frame-src https://www.google.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net https://cloudflareinsights.com https://*.on.aws https://*.cloud.run https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-<!--
-  PROTÓTIPO v2 DO NOVO SITE KASFLOOR (07/12/2026): com 3D e movimento ligados à rolagem. Não publicar este arquivo.
-  O 3D é feito só com CSS e canvas (sem biblioteca externa), para não pesar no celular.
-  PARA QUEM FOR CONSTRUIR A VERSÃO FINAL, O QUE NÃO PODE SE PERDER:
-  1. Todo botão de orçamento aponta para /orcamento.php?o=CODIGO&t=MENSAGEM (rodízio + planilha). Aqui: classe .js-orc.
-  2. O código do anúncio (utm_content) entra no código de origem. Função link() no script.
-  3. Pixel da Meta 938436880889147 com aviso de cookies (só liga depois do "Aceitar"). Copiar o bloco do site no ar.
-  4. Eventos do pixel já usados pelas campanhas: Contato, Personalizar produto, Compra (= pedido de orçamento).
-  5. O mapa carrega do google.com e a busca é só pelo endereço. Na versão final, decidir se ele entra antes ou depois do aceite de cookies.
-  Itens marcados "A PREENCHER" dependem de material real: laudos, depoimentos autorizados e tabela de preços.
--->
-<style>
-:root{--ink:#17191B;--ink2:#24272A;--txt:#1E2124;--mut:#5C6167;--line:#D9DCD6;--paper:#F3F4F1;--white:#fff;--acc:#4CAF1F;--acc-l:#7AC943;--acc-d:#2E7D1F;--warn:#FFF4CC;--fh:'Archivo','Arial Black','Helvetica Neue',Arial,sans-serif;--fb:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--ease:cubic-bezier(.2,.7,.2,1);
---tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 -.6'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;font:17px/1.55 var(--fb);color:var(--txt);background:var(--white);-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
-a{color:inherit}
-h1,h2,h3,h4{font-family:var(--fh);margin:0;letter-spacing:-.02em;line-height:1.05}
-p{margin:0}
-button{font:inherit;color:inherit}
-.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 40px}
-.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;z-index:99;background:#fff;padding:10px 14px}
-:focus-visible{outline:3px solid var(--acc-l);outline-offset:3px}
-.bar{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(0);z-index:60;pointer-events:none}
-
-.proto{background:var(--ink);color:#fff;font:600 13px/1.4 var(--fb);padding:9px 0}
-.proto .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.tag{display:inline-block;background:var(--warn);color:#5A4300;font:800 11px/1 var(--fh);letter-spacing:.1em;text-transform:uppercase;padding:6px 8px;border:1px solid #E5CD6B}
-
-.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:28px;height:76px}
-.logo img{height:44px;width:auto}
-.nav{display:flex;gap:26px;margin-left:auto;align-items:center}
-.nav a{font:700 15px/1 var(--fh);text-decoration:none;padding:10px 0;position:relative;color:var(--ink)}
-.nav a::after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:2px;background:var(--acc);transition:right .25s var(--ease)}
-.nav a:hover::after,.nav a[aria-current="page"]::after{right:0}
-.nav a.btn{color:#fff;padding:0 18px}.nav a.btn::after{display:none}
-.burger{display:none;margin-left:auto;background:none;border:1px solid var(--line);width:46px;height:46px;cursor:pointer}
-.burger span{display:block;width:20px;height:2px;background:var(--ink);margin:4px auto}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;font:800 16px/1 var(--fh);text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;transition:transform .2s var(--ease),background-color .2s,color .2s}
-.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(0) scale(.98)}
-.btn-acc{background:var(--acc-d);border-color:var(--acc-d)}.btn-acc:hover{background:#266B1A}
-.btn-line{background:transparent;color:var(--ink)}.btn-line:hover{background:var(--ink);color:#fff}
-.dark .btn-line{border-color:#fff;color:#fff}.dark .btn-line:hover{background:#fff;color:var(--ink)}
-.btn-sm{min-height:44px;padding:0 18px;font-size:14px}
-.arrow{display:inline-block;transition:transform .2s var(--ease)}
-a:hover .arrow,button:hover .arrow{transform:translateX(4px)}
-
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font:800 13px/1 var(--fh);letter-spacing:.14em;text-transform:uppercase;color:var(--acc-d)}
-.eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
-.dark .eyebrow{color:var(--acc-l)}
-section{padding:96px 0}
-.dark{background:var(--ink);color:#fff}
-.paper{background:var(--paper)}
-.h2{font-size:clamp(34px,4.4vw,58px);font-weight:900;margin:18px 0 0;max-width:17ch}
-.lead{font-size:19px;color:var(--mut);max-width:58ch;margin-top:18px}
-.dark .lead{color:#B9BEC4}
-.head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-bottom:52px}
-.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
-
-/* entrada dos blocos ao rolar */
-.rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease),background-color .25s;transition-delay:var(--d,0s)}
-.rv.in{opacity:1;transform:none}
-img[data-img]{opacity:0;transition:opacity .9s var(--ease)}
-img[data-img].ok{opacity:1}
-.path.rv .ph img{transform:scale(1.08);transition:transform 1.4s var(--ease),opacity .9s var(--ease)}
-.path.rv.in .ph img{transform:none}
-.path.rv.in:hover .ph img{transform:scale(1.04)}
-@media (max-width:900px){.heroIn .btn-line{background:#fff}.world{transition:opacity .2s linear}}
-@media (max-width:760px){.rv{transform:translateY(16px);transition-duration:1s,1s,.25s;transition-delay:0s}}
-.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
-.w>span{display:inline-block;transform:translateY(112%);animation:rise .9s var(--ease) forwards;animation-delay:calc(var(--i)*70ms + 150ms)}
-@keyframes rise{to{transform:none}}
-
-/* ---------- placa 3D (CSS puro) ---------- */
-.t3{position:absolute;left:0;top:0;width:calc(var(--s) - 2px);height:calc(var(--s) - 2px);transform-style:preserve-3d;will-change:transform;--c:#2E8B57}
-.t3 i{position:absolute;display:block;opacity:var(--o,1);background:linear-gradient(rgba(0,0,0,var(--k,0)),rgba(0,0,0,var(--k,0))),var(--c)}
-.t3 .tp{inset:0;transform:translateZ(var(--h));background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1.6%,transparent 1.6% 12.5%),repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 1.6%,transparent 1.6% 12.5%),linear-gradient(135deg,rgba(255,255,255,.2),rgba(0,0,0,.16)),var(--tex),var(--c);background-size:auto,auto,auto,180px 180px,auto;box-shadow:inset 0 0 0 2px rgba(0,0,0,.3)}
-.t3 .f{left:0;top:100%;width:100%;height:var(--h);transform-origin:0 0;transform:rotateX(90deg);--k:.34}
-.t3 .k{left:0;top:0;width:100%;height:var(--h);transform-origin:0 0;transform:rotateX(90deg);--k:.6}
-.t3 .l{left:0;top:0;width:var(--h);height:100%;transform-origin:0 0;transform:rotateY(-90deg);--k:.52}
-.t3 .r{left:100%;top:0;width:var(--h);height:100%;transform-origin:0 0;transform:rotateY(-90deg);--k:.62}
-
-/* ---------- cena A: topo + piso se montando ---------- */
-.sceneA{height:290vh;padding:0;position:relative;background:linear-gradient(180deg,#fff 0,var(--paper) 100%);border-bottom:1px solid var(--line)}
-.stage{position:sticky;top:76px;height:calc(100vh - 76px);height:calc(100svh - 76px);overflow:hidden}
-.glow{position:absolute;right:-8%;top:8%;width:58%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(122,201,67,.24),transparent);pointer-events:none}
-.heroTxt{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:3}
-.heroIn{max-width:600px;will-change:transform,opacity}
-.heroIn h1{font-size:clamp(40px,5vw,72px);font-weight:900;max-width:12ch;margin-top:20px}
-.heroIn h1 em{font-style:normal;color:var(--acc-d)}
-.heroIn .lead{font-size:20px}
-.world{position:absolute;inset:0;perspective:1500px;perspective-origin:50% 42%;pointer-events:none;z-index:2}
-.floor{position:absolute;left:50%;top:50%;width:calc(var(--s)*5);height:calc(var(--s)*5);margin:calc(var(--s)*-2.5) 0 0 calc(var(--s)*-2.5);transform-style:preserve-3d;will-change:transform;--s:120px;--h:16px}
-.base{position:absolute;inset:0;border:2px dashed rgba(23,25,27,.4);background:repeating-linear-gradient(0deg,rgba(23,25,27,.14) 0 1px,transparent 1px var(--s)),repeating-linear-gradient(90deg,rgba(23,25,27,.14) 0 1px,transparent 1px var(--s)),rgba(255,255,255,.5);transform:translateZ(-3px);opacity:0}
-.shd{position:absolute;left:calc(var(--s)*-.2);top:calc(var(--s)*-.2);width:calc(var(--s)*1.4);height:calc(var(--s)*1.4);background:radial-gradient(closest-side,rgba(0,0,0,.5) 40%,rgba(0,0,0,0));opacity:0}
-.capA{position:absolute;left:0;right:0;bottom:30px;z-index:3;opacity:0;pointer-events:none}
-.capA b{display:block;font:900 clamp(34px,4vw,56px)/1 var(--fh);letter-spacing:-.03em}
-.capA span{font:800 13px/1 var(--fh);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
-.endA{position:absolute;left:0;right:0;top:6%;z-index:4;opacity:0;pointer-events:none}
-.endA .h2{margin-top:0;max-width:12ch}
-.endA .btn{margin-top:22px}
-.hintA{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:3;font:800 12px/1 var(--fh);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
-.hintA::after{content:"";display:block;width:2px;height:26px;margin:10px auto 0;background:var(--acc-d);animation:drip 1.6s var(--ease) infinite;transform-origin:50% 0}
-@keyframes drip{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
-
-.factsec{padding:0 0 12px}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid var(--ink)}
-.facts div{padding:28px 24px 26px 0}
-.facts b{display:block;font:900 clamp(20px,2vw,27px)/1.1 var(--fh);letter-spacing:-.02em}
-.facts span{color:var(--mut);font-size:15px}
-
-/* caminhos */
-.paths{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);border-left:1px solid var(--line)}
-.path{display:flex;flex-direction:column;text-decoration:none;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;transition:background-color .25s}
-.path:hover{background:var(--paper)}
-.path .ph{aspect-ratio:4/5;overflow:hidden;background:var(--paper)}
-.path .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
-.path:hover .ph img{transform:scale(1.04)}
-.path .ph.prod{display:grid;place-items:center;background:#ECEEEA}
-.path .ph.prod img{width:66%;height:auto;object-fit:contain}
-.ph.prod img{mix-blend-mode:multiply}
-.path .tx{padding:22px 22px 26px;display:flex;flex-direction:column;gap:8px;flex:1}
-.path .n{font:900 13px/1 var(--fh);color:var(--acc-d);letter-spacing:.1em}
-.path h3{font-size:24px;font-weight:900}
-.path p{color:var(--mut);font-size:15.5px}
-.path .go{margin-top:auto;padding-top:14px;font:800 14px/1 var(--fh)}
-
-/* ---------- cena B: do pneu ao piso (canvas) ---------- */
-.sceneB{height:300vh;padding:0;position:relative}
-.gridB{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center;height:100%}
-.sceneB .h2{max-width:14ch}
-.stepsB{list-style:none;margin:34px 0 0;padding:0;border-top:2px solid var(--ink)}
-.stepsB li{display:grid;grid-template-columns:54px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);opacity:.32;transition:opacity .4s}
-.stepsB li.on{opacity:1}
-.stepsB b{font:900 26px/1 var(--fh);color:var(--acc-d)}
-.stepsB h3{font-size:21px;font-weight:900}
-.stepsB p{color:var(--mut);font-size:15.5px;margin-top:4px}
-#cvB{width:100%;height:min(74vh,640px);display:block}
-
-/* ---------- espessura ---------- */
-.thick{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-.thickView{position:relative;height:460px}
-.thickWorld{position:absolute;inset:0;perspective:1300px;perspective-origin:50% 30%}
-.t3.one{--s:290px;--h:65px;left:44%;top:44%;margin:-150px 0 0 -145px;transform:rotateX(66deg) rotateZ(-38deg);width:var(--s);height:var(--s)}
-.mm{position:absolute;right:0;bottom:0;text-align:right;font:900 clamp(60px,8vw,112px)/.9 var(--fh);letter-spacing:-.05em;color:var(--ink)}
-.mm small{font-size:.28em;letter-spacing:.04em;margin-left:6px;color:var(--mut)}
-.mm em{display:block;font:800 12px/1.4 var(--fh);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-style:normal;margin-top:10px;text-align:right}
-.slide{margin-top:34px;max-width:520px}
-.slide input{width:100%;height:36px;accent-color:var(--acc-d);cursor:pointer}
-.ticks{display:flex;justify-content:space-between;font:800 13px/1 var(--fh);color:var(--mut);margin-top:6px}
-
-/* calculadora (faixa) */
-.quick{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-.quick>div{min-width:0}
-.quick form{display:flex;gap:0;border:2px solid #fff}
-.quick input{flex:1;min-width:0;width:100%;background:transparent;border:0;color:#fff;font:800 22px/1 var(--fh);padding:0 20px;height:64px}
-.quick input::placeholder{color:#8F959B}
-.quick button{border:0;background:var(--acc);color:#0E1A08;font:900 16px/1 var(--fh);padding:0 26px;cursor:pointer}
-.quick small{display:block;margin-top:12px;color:#9BA1A7}
-
-.safe{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
-.docs{display:grid;gap:0;border-top:2px solid var(--ink)}
-.doc{display:grid;grid-template-columns:54px 1fr;gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
-.doc .n{font:900 26px/1 var(--fh);color:#B5BAB1}
-.doc h4{font-size:19px;font-weight:800}
-.doc p{color:var(--mut);font-size:15.5px;margin-top:6px}
-.fill{border:2px dashed #C9B45A;background:var(--warn);padding:16px 18px;font-size:15px;color:#4A3A00}
-.fill b{font-family:var(--fh)}
-
-.works{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.works figure{margin:0;aspect-ratio:4/5;overflow:hidden;background:var(--ink2)}
-.works img{width:100%;height:116%;object-fit:cover;will-change:transform}
-.works figure:nth-child(even){margin-top:46px}
-
-.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.q{border:2px dashed #C9B45A;background:#fff;padding:26px;display:flex;flex-direction:column;gap:14px;min-height:250px}
-.q h4{font-size:20px;font-weight:800}
-.q ul{margin:0;padding-left:18px;color:var(--mut);font-size:15px}
-
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--ink)}
-.step{padding:26px 28px 0 0}
-.step .n{font:900 56px/1 var(--fh);color:var(--acc-d);letter-spacing:-.04em}
-.step h3{font-size:24px;font-weight:900;margin-top:14px}
-.step p{color:var(--mut);margin-top:8px;max-width:30ch}
-
-.fab{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:start}
-.info{border-top:2px solid #fff;margin:34px 0 0}
-/* mapa da fábrica (busca só pelo endereço, sem o nome da empresa) */
-.map{aspect-ratio:1/1;background:var(--ink2);border:1px solid #3A3E42}
-.map iframe{width:100%;height:100%;border:0;display:block}
-
-.info div{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid #3A3E42}
-.info dt{font:800 13px/1.5 var(--fh);letter-spacing:.1em;text-transform:uppercase;color:var(--acc-l)}
-footer{background:#0F1012;color:#A9AEB4;padding:44px 0;font-size:15px}
-footer .wrap{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
-footer img{height:36px;width:auto}
-footer a{text-decoration:none}footer a:hover{color:#fff}
-footer .sp{margin-left:auto;display:flex;gap:22px;flex-wrap:wrap}
-
-/* páginas internas */
-.view{display:none}.view.on{display:block}
-.crumb{font:700 14px/1 var(--fh);color:var(--mut);margin-bottom:26px}
-.crumb a{text-decoration:none}.crumb a:hover{color:var(--ink)}
-.seg{padding:56px 0 88px}
-.seg .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:start}
-.seg h1{font-size:clamp(38px,5vw,68px);font-weight:900}
-.seg .ph{aspect-ratio:4/5;overflow:hidden;background:var(--paper);position:sticky;top:100px}
-.seg .ph img{width:100%;height:100%;object-fit:cover;animation:zoom 1.2s var(--ease) both}
-@keyframes zoom{from{transform:scale(1.12);opacity:0}to{transform:none;opacity:1}}
-.seg .ph.prod{display:grid;place-items:center;background:#ECEEEA}
-.seg .ph.prod img{width:62%;height:auto}
-.list{list-style:none;margin:34px 0 0;padding:0;border-top:2px solid var(--ink)}
-.list li{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
-.list b{font:800 13px/1.5 var(--fh);letter-spacing:.1em;text-transform:uppercase;color:var(--acc-d)}
-.faq{margin-top:44px}
-.faq h3{font-size:22px;font-weight:900;margin-bottom:8px}
-.faq details{border-bottom:1px solid var(--line);padding:16px 0}
-.faq summary{font:800 17px/1.3 var(--fh);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-weight:900;color:var(--acc-d)}
-.faq details[open] summary::after{content:"–"}
-.faq details p{color:var(--mut);margin-top:10px;max-width:60ch}
-
-/* orçamento */
-.calc{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:start}
-.blk{border-top:2px solid var(--ink);padding:22px 0 30px}
-.blk h3{font-size:20px;font-weight:900;display:flex;gap:12px;align-items:baseline}
-.blk h3 i{font-style:normal;color:var(--acc-d);font-size:14px;letter-spacing:.1em}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.chip{min-height:48px;padding:0 18px;border:2px solid var(--line);background:#fff;font:800 15px/1 var(--fh);cursor:pointer;transition:border-color .2s,background-color .2s,transform .2s var(--ease)}
-.chip:hover{border-color:var(--ink);transform:translateY(-1px)}
-.chip[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
-.row{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px;align-items:flex-end}
-.fld{display:flex;flex-direction:column;gap:6px;font:700 14px/1.2 var(--fh)}
-.fld input,.fld select{height:52px;border:2px solid var(--line);padding:0 14px;font:700 18px/1 var(--fb);width:150px;background:#fff;color:var(--ink)}
-.fld input:focus,.fld select:focus{border-color:var(--ink);outline:none}
-.or{font:800 13px/52px var(--fh);color:var(--mut)}
-.hint{font-size:14.5px;color:var(--mut);margin-top:12px;max-width:60ch}
-.res{position:sticky;top:100px;background:var(--ink);color:#fff;padding:30px}
-.res h3{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc-l);font-weight:800}
-.res dl{margin:18px 0 0;border-top:1px solid #3A3E42}
-.res dl div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid #3A3E42}
-.res dt{color:#B9BEC4}.res dd{margin:0;font:800 17px/1.3 var(--fh);text-align:right}
-.total{margin-top:20px}
-.total b{display:block;font:900 44px/1 var(--fh);letter-spacing:-.03em}
-.total span{color:#B9BEC4;font-size:14.5px}
-.res .btn{width:100%;margin-top:12px}
-.res .btn-acc{background:var(--acc);border-color:var(--acc);color:#0E1A08}
-.board{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;background:#111;padding:3px;max-width:420px;perspective:900px}
-.tile{aspect-ratio:1;border:0;cursor:pointer;padding:0;background-image:var(--tex);background-size:120px 120px;transition:background-color .25s}
-.sw{width:44px;height:44px;border:3px solid #fff;outline:2px solid var(--line);cursor:pointer;padding:0;transition:transform .15s var(--ease)}
-.sw:hover{transform:translateY(-2px)}
-.sw[aria-pressed="true"]{outline:3px solid var(--ink)}
-.simg{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:34px;align-items:start;margin-top:18px}
-.simg h4{font:800 13px/1 var(--fh);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
-.simg .g{margin-bottom:18px}
-
-dialog{border:0;padding:0;max-width:560px;width:calc(100% - 32px)}
-dialog::backdrop{background:rgba(15,16,18,.7)}
-.dlg{padding:30px}
-.dlg h3{font-size:24px;font-weight:900}
-.dlg pre{white-space:pre-wrap;background:var(--paper);border-left:4px solid var(--acc);padding:16px;font:15px/1.5 var(--fb);margin:16px 0}
-.dlg code{font:800 14px/1 var(--fh);background:var(--ink);color:#fff;padding:5px 8px}
-
-@media (max-width:1024px){
-  .wrap{padding:0 28px}
-  .quick,.safe,.fab,.seg .wrap,.calc,.thick{grid-template-columns:1fr;gap:44px}
-  .paths{grid-template-columns:repeat(2,1fr)}
-  .works{grid-template-columns:repeat(2,1fr)}
-  .quotes{grid-template-columns:1fr}
-  .seg .ph,.res{position:static}
-  .seg .ph{max-width:520px}
-  .simg{grid-template-columns:1fr}
-}
-@media (max-width:900px){
-  .sceneA{height:250vh}
-  .heroTxt{top:26px;transform:none}
-  .heroIn h1{font-size:38px;margin-top:14px}
-  .heroIn .lead{font-size:16.5px;margin-top:12px}
-  .heroIn .cta{margin-top:20px;gap:10px}
-  .heroIn .btn{min-height:48px;padding:0 18px;font-size:15px}
-  .glow{right:-30%;top:46%;width:120%}
-  .endA{top:22px}
-  .capA{bottom:22px}
-  .hintA{display:none}
-  .sceneB{height:270vh}
-  .gridB{grid-template-columns:1fr;gap:6px;align-content:start;padding-top:22px}
-  .gridB>div{order:2}
-  #cvB{height:38vh;order:1}
-  .sceneB .h2{font-size:30px;margin-top:10px}
-  .stepsB{margin-top:14px}
-  .stepsB li{padding:10px 0;grid-template-columns:40px 1fr}
-  .stepsB b{font-size:20px}.stepsB h3{font-size:18px}.stepsB p{font-size:14.5px}
-  .stepsB{position:relative;min-height:118px;border-bottom:1px solid var(--line)}
-  .stepsB li{position:absolute;left:0;right:0;top:0;border-bottom:0;opacity:0;transform:translateY(10px);transition:opacity .45s var(--ease),transform .45s var(--ease);pointer-events:none}
-  .stepsB li.on{opacity:1;transform:none;pointer-events:auto}
-  .stepsB::after{content:attr(data-n);position:absolute;right:0;bottom:-26px;font:800 12px/1 var(--fh);letter-spacing:.12em;color:var(--mut)}
-  .thickView{height:340px}
-  .t3.one{--s:200px;margin:-110px 0 0 -100px}
-}
-@media (max-width:760px){
-  body{font-size:16px}
-  .map{aspect-ratio:4/3}
-  .wrap{padding:0 20px}
-  section{padding:68px 0}
-  .sceneA,.sceneB{padding:0}
-  .factsec{padding:0 0 4px}
-  .nav{display:none;position:absolute;left:0;right:0;top:76px;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 20px;border-bottom:1px solid var(--line)}
-  .nav.open{display:flex}
-  .nav a{padding:16px 0;border-bottom:1px solid var(--line);font-size:17px}
-  .nav a.btn{margin-top:14px;border-bottom:2px solid var(--acc-d);justify-content:center}
-  .burger{display:block}
-  .facts{grid-template-columns:repeat(2,1fr)}
-  .facts div{padding:18px 12px 16px 0}
-  .steps{grid-template-columns:1fr}
-  .list li,.info div{grid-template-columns:1fr;gap:4px}
-  .fld input,.fld select{width:100%}.fld{flex:1 1 130px}
-  .or{display:none}
-  .quick form{flex-direction:column}.quick input{flex:none}.quick button{height:56px}
-  footer .sp{margin-left:0}
-  .paths{grid-template-columns:1fr}
-  .path .ph{aspect-ratio:16/11}
-  .works figure:nth-child(even){margin-top:28px}
-}
-/* quem pede menos movimento no sistema vê as cenas paradas */
-.rm .sceneA,.rm .sceneB{height:auto}
-.rm .stage{position:relative;top:0}
-.rm .world{opacity:1!important}
-.rm .hintA{display:none}
-.rm .stepsB li{opacity:1;position:static;transform:none}
-.rm .stepsB{min-height:0}
-.rm img[data-img]{opacity:1}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-
-/* ===== v3: Kit Condomínio ===== */
-.paths{grid-template-columns:repeat(3,1fr)}
-.kitg{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:34px;background:#2B2F33}
-.kitg figure{margin:0;position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--ink2)}
-.kitg img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
-.kitg figure:hover img{transform:scale(1.05)}
-.kitg figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 18px;background:linear-gradient(transparent,rgba(12,13,14,.88));font-size:14.5px;color:#D6DAD2}
-.kitg figcaption b{display:block;font:900 22px/1.1 var(--fh);color:#fff;margin-bottom:4px}
-.kitsec .cta{margin-top:30px}
-/* ===== v3: Monte seu piso (simulador 3D + espessura) ===== */
-.mont{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
-.mctl .g{margin-top:24px}
-.mctl h4{font:800 13px/1 var(--fh);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
-.mctl h4 small{font:600 12px/1 var(--fb);letter-spacing:0;text-transform:none}
-.mctl .chips{margin-top:0}
-.mctl .slide{margin-top:0}
-.gc{display:flex;flex-wrap:wrap;gap:22px}
-.sws{display:flex;flex-wrap:wrap;gap:6px}
-body{overflow-x:clip}
-.sceneA .stage,.sceneB .stage{overflow:hidden}
-.sws button{width:38px;height:38px;border:2px solid #fff;outline:1px solid var(--line);cursor:pointer;padding:0;transition:transform .15s var(--ease)}
-.sws button:hover{transform:translateY(-2px)}
-.sws button[aria-pressed="true"]{outline:3px solid var(--ink)}
-.sws .none{background:#fff;color:var(--mut);display:grid;place-items:center;font-size:14px}
-.mview{position:relative;min-height:560px;overflow:hidden}
-.mboard{position:absolute;left:0;right:0;top:0;bottom:130px;perspective:1300px;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}
-.mboard:active{cursor:grabbing}
-.mbd{--t:44px;--bh:15px;--bz:45deg;--k:1;position:absolute;left:50%;top:50%;width:calc(var(--t)*8);height:calc(var(--t)*8);margin:calc(var(--t)*-4) 0 0 calc(var(--t)*-4);transform-style:preserve-3d;transform:scale(var(--k)) rotateX(57deg) rotateZ(var(--bz))}
-.mbd i{position:absolute;display:block}
-.mbd .gnd{inset:-14%;background:radial-gradient(closest-side,rgba(0,0,0,.26),transparent);transform:translateZ(-1px)}
-.mbd .bot{inset:0;background:#141614;transform:translateZ(calc(var(--bh) - 1px))}
-.mbd .sx{left:0;width:100%;height:var(--bh);transform-origin:top;transform:rotateX(90deg);background:#1F2420}
-.mbd .sx.b{top:100%}.mbd .sx.a{top:0}
-.mbd .sy{top:0;height:100%;width:var(--bh);transform-origin:left;transform:rotateY(-90deg);background:#2C332D}
-.mbd .sy.b{left:100%}.mbd .sy.a{left:0}
-.mt{position:absolute;width:var(--t);height:var(--t);border:1px solid rgba(0,0,0,.55);cursor:pointer;transform:translateZ(var(--bh));background-image:radial-gradient(rgba(0,0,0,.30) 1px,transparent 1.7px),radial-gradient(rgba(255,255,255,.18) 1px,transparent 1.6px);background-size:7px 7px,9px 9px;background-position:0 0,3px 4px;transition:background-color .35s ease,transform .22s cubic-bezier(.2,.7,.2,1)}
-.mt:hover{transform:translateZ(calc(var(--bh) + 9px))}
-.mt.pop{animation:mpop .55s cubic-bezier(.2,.7,.2,1) both}
-@keyframes mpop{0%{transform:translateZ(var(--bh))}40%{transform:translateZ(calc(var(--bh) + 18px))}100%{transform:translateZ(var(--bh))}}
-.mview .mm{right:0;bottom:0}
-.mview .mm em.sm{font:600 12px/1.4 var(--fb);letter-spacing:0;text-transform:none;margin-top:4px}
-.mhint{position:absolute;left:0;bottom:136px;font:700 13px/1 var(--fh);color:var(--mut);letter-spacing:.04em}
-/* cookies */
-#kfck{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:90;max-width:560px;margin:0 auto;background:#2B2E33;color:#F4F6F1;padding:14px 16px;font:15px/1.45 var(--fb);box-shadow:0 6px 24px rgba(0,0,0,.25)}
-#kfck a{color:#9be07c}
-#kfck .bt{display:flex;gap:8px;margin-top:10px}
-#kfck button{flex:1;min-height:44px;font:800 15px/1 var(--fh);cursor:pointer}
-#kfck .sim{border:0;background:var(--acc);color:#0E1A08}
-#kfck .nao{border:1.5px solid #9aa79d;background:transparent;color:#F4F6F1}
-.models{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
-.models figure{margin:0}.models img{width:100%;aspect-ratio:1;object-fit:cover;background:#ECEEEA}
-.models figcaption{font:700 13px/1.3 var(--fh);margin-top:6px}
-@media (max-width:1024px){.mont{grid-template-columns:1fr;gap:20px}.mview{order:-1;min-height:430px}.kitg{grid-template-columns:repeat(2,1fr)}.paths{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:760px){.paths{grid-template-columns:1fr}.mview{position:sticky;top:76px;z-index:3;background:#fff;min-height:300px;margin:0 -20px;padding:0 20px;border-bottom:1px solid var(--line)}.mview .mm{font-size:52px;right:20px}.mview .mm em.sm{display:none}.mboard{bottom:78px}.mhint{bottom:84px;left:20px}.mbd{--t:34px}.kitg figure{aspect-ratio:4/5}.sws button{width:36px;height:36px}.models{grid-template-columns:repeat(2,1fr)}}
-.rm .mt.pop{animation:none}
-</style>
+<meta name="theme-color" content="#17191B">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Kasfloor">
+<meta property="og:title" content="Kasfloor | Pisos de borracha para parquinho, condomínio e academia, direto da fábrica">
+<meta property="og:description" content="Fábrica de pisos de borracha em Guarulhos/SP. Placas de 10 a 50 mm para parquinho, escola, condomínio e academia. Monte o desenho, calcule a quantidade e peça o orçamento pelo WhatsApp.">
+<meta property="og:url" content="https://kasfloor.com.br/">
+<meta property="og:image" content="https://kasfloor.com.br/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/archivo-latin.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=d6dc195d">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Kasfloor", "url": "https://kasfloor.com.br/", "image": "https://kasfloor.com.br/img/og.jpg", "logo": "https://kasfloor.com.br/img/logo-420.webp", "email": "kasfloor@kasfloor.com.br", "description": "Fábrica de pisos de borracha reciclada para parquinho, escola, condomínio e academia.", "address": {"@type": "PostalAddress", "streetAddress": "Rua Marinópolis, 648", "addressLocality": "Guarulhos", "addressRegion": "SP", "postalCode": "07172-100", "addressCountry": "BR"}, "openingHours": "Mo-Fr 07:30-16:54", "areaServed": "BR", "sameAs": ["https://www.instagram.com/kasfloor_ecopisos/", "https://www.facebook.com/Kasfloor.com.br", "https://www.tiktok.com/@kasfloor", "https://www.youtube.com/channel/UCKuqsAz4WZ2JAsDCQA7Ky-Q"]}</script>
+<script defer src="js/config.js?v=656581cf"></script>
+<script defer src="js/site.js?v=bc37730f"></script>
+<script defer src="js/sim.js?v=c4f06907"></script>
+<script defer src="js/home.js?v=d8bf5121"></script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <div class="bar" id="bar"></div>
-
-<div class="proto"><div class="wrap"><span class="tag">Prévia v3 · 17/12</span><span>Não é o site no ar. Os botões mostram a mensagem que vai para o WhatsApp, sem abrir.</span></div></div>
-
+<div class="proto"><div class="wrap"><span class="tag">Prévia v4 · 17/12</span><span>Não é o site no ar. Os botões mostram a mensagem que vai para o WhatsApp, sem abrir.</span></div></div>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#/" aria-label="Kasfloor, página inicial"><img data-img="logo" alt="Kasfloor. A natureza agradece."></a>
-    <button class="burger" type="button" aria-label="Abrir menu" aria-expanded="false" id="burger"><span></span><span></span><span></span></button>
+    <a class="logo" href="./" aria-label="Kasfloor, página inicial"><img src="img/logo-420.webp" width="420" height="129" alt="Kasfloor. A natureza agradece."></a>
+    <button class="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav" id="burger"><span></span><span></span><span></span></button>
     <nav class="nav" id="nav" aria-label="Navegação principal">
-      <a href="#/kit">Kit Condomínio</a>
-      <a href="#/escolas">Escolas</a>
-      <a href="#/condominios">Condomínios</a>
-      <a href="#/academias">Academias</a>
-      <a href="#/quadras">Quadras</a>
-      <a href="#/seguranca">Normas</a>
-      <a class="btn btn-acc btn-sm" href="#/orcamento">Calcular orçamento</a>
+      <a href="kit-condominio/">Kit Condomínio</a><a href="piso-para-escola/">Escolas</a><a href="piso-para-condominio/">Condomínios</a><a href="piso-para-academia/">Academias</a><a href="piso-para-quadra/">Quadras</a><a href="normas/">Normas</a>
+      <a class="btn btn-acc btn-sm" href="calculadora/">Calcular orçamento</a>
     </nav>
   </div>
 </header>
 
 <main id="conteudo">
-
-<!-- ================= INÍCIO ================= -->
-<div class="view" data-view="">
 
   <!-- cena A: a placa do topo vira um piso inteiro conforme a rolagem -->
   <section class="sceneA" id="sceneA">
@@ -438,16 +52,16 @@ body{overflow-x:clip}
       <div class="heroTxt"><div class="wrap"><div class="heroIn" id="heroIn">
         <span class="eyebrow">Fábrica em Guarulhos – SP</span>
         <h1 id="h1">Piso de borracha para <em>parquinho, condomínio e academia.</em></h1>
-        <p class="lead">Placas de 10 a 50 mm que amortecem os impactos, feitas com borracha reciclada de pneu. Informe a área, veja quantas placas precisa e receba o orçamento pelo WhatsApp.</p>
+        <p class="lead">Placas de 10 a 50 mm que amortecem os impactos, feitas com borracha reciclada de pneu. Monte o desenho, veja quantas placas precisa e receba o orçamento pelo WhatsApp.</p>
         <div class="cta">
-          <a class="btn btn-acc" href="#/orcamento">Calcular meu orçamento <span class="arrow">→</span></a>
-          <a class="btn btn-line js-orc" data-o="LP-HERO" data-t="Olá! Vim pelo site da Kasfloor e quero um orçamento.&#10;Cidade: &#10;O que precisa: " href="#">Falar com um vendedor</a>
+          <a class="btn btn-acc" href="calculadora/">Calcular meu orçamento <span class="arrow">→</span></a>
+          <a class="btn btn-line js-orc" data-o="LP-HERO" data-t="Olá! Vim pelo site da Kasfloor e quero um orçamento.&#10;Cidade: &#10;O que precisa: " href="#" rel="nofollow">Falar com um vendedor</a>
         </div>
       </div></div></div>
       <div class="world" aria-hidden="true"><div class="floor" id="floor"><div class="base" id="base"></div></div></div>
-      <div class="capA" id="capA"><div class="wrap"><b id="capN">1 placa</b><span id="capM">0,25 m²</span></div></div>
-      <div class="endA" id="endA"><div class="wrap"><h2 class="h2">Seu piso, placa por placa.</h2><a class="btn btn-acc" href="#/orcamento">Calcular meu orçamento <span class="arrow">→</span></a></div></div>
-      <div class="hintA" id="hintA">Role para montar o piso</div>
+      <div class="capA" id="capA" aria-hidden="true"><div class="wrap"><b id="capN">1 placa</b><span id="capM">0,25 m²</span></div></div>
+      <div class="endA" id="endA"><div class="wrap"><p class="h2">Seu piso, placa por placa.</p><a class="btn btn-acc" href="#monte">Montar o meu piso <span class="arrow">→</span></a></div></div>
+      <div class="hintA" id="hintA" aria-hidden="true">Role para montar o piso</div>
     </div>
   </section>
 
@@ -460,19 +74,19 @@ body{overflow-x:clip}
     </div></div>
   </section>
 
-  <section>
+  <section id="produtos">
     <div class="wrap">
       <div class="head">
         <div><span class="eyebrow">Para quem é</span><h2 class="h2">Onde o piso vai ser instalado?</h2></div>
-        <p class="lead" style="margin:0">Cada caminho mostra o piso indicado, as dúvidas mais comuns e o orçamento daquele tipo de obra.</p>
+        <p class="lead" style="margin:0">Cada caminho mostra o produto indicado, as dúvidas mais comuns e o orçamento daquele tipo de obra.</p>
       </div>
       <div class="paths">
-        <a class="path" href="#/escolas"><div class="ph"><img data-img="play2" alt="" loading="lazy"></div><div class="tx"><span class="n">01</span><h3>Escolas e creches</h3><p>Piso embaixo dos brinquedos e no pátio.</p><span class="go">Ver piso para escola <span class="arrow">→</span></span></div></a>
-        <a class="path" href="#/condominios"><div class="ph"><img data-img="cond" alt="" loading="lazy"></div><div class="tx"><span class="n">02</span><h3>Condomínios</h3><p>Parquinho, área de lazer e academia do prédio.</p><span class="go">Ver piso para condomínio <span class="arrow">→</span></span></div></a>
-        <a class="path" href="#/academias"><div class="ph"><img data-img="fit" alt="" loading="lazy"></div><div class="tx"><span class="n">03</span><h3>Academias e boxes</h3><p>Peso livre, box de crossfit e home gym.</p><span class="go">Ver piso para academia <span class="arrow">→</span></span></div></a>
-        <a class="path" href="#/quadras"><div class="ph"><img data-img="quadra" alt="" loading="lazy"></div><div class="tx"><span class="n">04</span><h3>Quadras esportivas</h3><p>Piso modular de plástico, encaixe sem cola.</p><span class="go">Ver piso para quadra <span class="arrow">→</span></span></div></a>
-        <a class="path" href="#/revestimento"><div class="ph"><img data-img="rev" alt="" loading="lazy"></div><div class="tx"><span class="n">05</span><h3>Revestimento acústico</h3><p>Placas de parede para salão, academia e escritório.</p><span class="go">Ver revestimento <span class="arrow">→</span></span></div></a>
-        <a class="path" href="#/equipamentos"><div class="ph prod"><img data-img="anilha" alt="" loading="lazy"></div><div class="tx"><span class="n">06</span><h3>Anilhas e halteres</h3><p>Anilhas de borracha e torre de halteres.</p><span class="go">Ver equipamentos <span class="arrow">→</span></span></div></a>
+        <a class="path" href="piso-para-escola/"><div class="ph"><img src="img/play2-800.webp" srcset="img/play2-480.webp 480w, img/play2-800.webp 800w, img/play2-931.webp 931w" sizes="(max-width:760px) 100vw, (max-width:1024px) 50vw, 33vw" width="931" height="1024" alt="" loading="lazy" decoding="async"></div><div class="tx"><span class="n" aria-hidden="true">01</span><h3>Escolas e creches</h3><p>Piso embaixo dos brinquedos e no pátio.</p><span class="go">Ver piso para escola <span class="arrow">→</span></span></div></a>
+        <a class="path" href="piso-para-condominio/"><div class="ph"><img src="img/cond2-800.webp" srcset="img/cond2-480.webp 480w, img/cond2-800.webp 800w, img/cond2-1200.webp 1200w, img/cond2-1280.webp 1280w" sizes="(max-width:760px) 100vw, (max-width:1024px) 50vw, 33vw" width="1280" height="960" alt="" loading="lazy" decoding="async"></div><div class="tx"><span class="n" aria-hidden="true">02</span><h3>Condomínios</h3><p>Parquinho, área de lazer e academia do prédio.</p><span class="go">Ver piso para condomínio <span class="arrow">→</span></span></div></a>
+        <a class="path" href="piso-para-academia/"><div class="ph"><img src="img/acad2-800.webp" srcset="img/acad2-480.webp 480w, img/acad2-800.webp 800w, img/acad2-1080.webp 1080w" sizes="(max-width:760px) 100vw, (max-width:1024px) 50vw, 33vw" width="1080" height="1080" alt="" loading="lazy" decoding="async"></div><div class="tx"><span class="n" aria-hidden="true">03</span><h3>Academias e boxes</h3><p>Peso livre, box de crossfit e home gym.</p><span class="go">Ver piso para academia <span class="arrow">→</span></span></div></a>
+        <a class="path" href="piso-para-quadra/"><div class="ph"><img src="img/quadra-800.webp" srcset="img/quadra-480.webp 480w, img/quadra-800.webp 800w, img/quadra-1024.webp 1024w" sizes="(max-width:760px) 100vw, (max-width:1024px) 50vw, 33vw" width="1024" height="768" alt="" loading="lazy" decoding="async"></div><div class="tx"><span class="n" aria-hidden="true">04</span><h3>Quadras esportivas</h3><p>Piso modular de plástico, encaixe sem cola.</p><span class="go">Ver piso para quadra <span class="arrow">→</span></span></div></a>
+        <a class="path" href="revestimento-acustico/"><div class="ph"><img src="img/rev-sala-800.webp" srcset="img/rev-sala-480.webp 480w, img/rev-sala-800.webp 800w, img/rev-sala-1080.webp 1080w" sizes="(max-width:760px) 100vw, (max-width:1024px) 50vw, 33vw" width="1080" height="989" alt="" loading="lazy" decoding="async"></div><div class="tx"><span class="n" aria-hidden="true">05</span><h3>Revestimento acústico</h3><p>Placas de parede para salão, academia e escritório.</p><span class="go">Ver revestimento <span class="arrow">→</span></span></div></a>
+        <a class="path" href="anilhas-e-halteres/"><div class="ph prod"><img src="img/anilha-520.webp" srcset="img/anilha-480.webp 480w, img/anilha-520.webp 520w" sizes="(max-width:760px) 100vw, (max-width:1024px) 50vw, 33vw" width="520" height="508" alt="" loading="lazy" decoding="async"></div><div class="tx"><span class="n" aria-hidden="true">06</span><h3>Anilhas e halteres</h3><p>Anilhas de borracha e torre de halteres.</p><span class="go">Ver equipamentos <span class="arrow">→</span></span></div></a>
       </div>
     </div>
   </section>
@@ -484,14 +98,14 @@ body{overflow-x:clip}
         <p class="lead" style="margin:0">Um pedido, um contato e uma entrega, direto da fábrica. Escolha só as áreas da sua obra. Atendemos todo o Brasil.</p>
       </div>
       <div class="kitg">
-        <figure><img data-img="kit" alt="Playground de condomínio com piso de borracha colorido" loading="lazy"><figcaption><b>Playground</b>Pisos da linha Play</figcaption></figure>
-        <figure><img data-img="quadra" alt="Quadra com piso modular amarelo e azul" loading="lazy"><figcaption><b>Quadra</b>Piso modular de plástico virgem</figcaption></figure>
-        <figure><img data-img="torre" alt="Torre de halteres em academia" loading="lazy"><figcaption><b>Academia</b>Piso, anilhas e torre de halteres</figcaption></figure>
-        <figure><img data-img="rev" alt="Sala com revestimento acústico de parede (imagem ilustrativa)" loading="lazy"><figcaption><b>Salão de festas</b>Revestimento acústico de parede · imagem ilustrativa</figcaption></figure>
+        <figure><img src="img/kit-play-800.webp" srcset="img/kit-play-480.webp 480w, img/kit-play-800.webp 800w, img/kit-play-960.webp 960w" sizes="(max-width:1024px) 50vw, 25vw" width="960" height="960" alt="Playground de condomínio com piso de borracha colorido" loading="lazy" decoding="async"><figcaption><b>Playground</b>Pisos da linha Play</figcaption></figure>
+        <figure><img src="img/quadra-800.webp" srcset="img/quadra-480.webp 480w, img/quadra-800.webp 800w, img/quadra-1024.webp 1024w" sizes="(max-width:1024px) 50vw, 25vw" width="1024" height="768" alt="Quadra com piso modular amarelo e azul" loading="lazy" decoding="async"><figcaption><b>Quadra</b>Piso modular de plástico virgem</figcaption></figure>
+        <figure><img src="img/torre-747.webp" srcset="img/torre-480.webp 480w, img/torre-747.webp 747w" sizes="(max-width:1024px) 50vw, 25vw" width="747" height="1024" alt="Torre de halteres em academia" loading="lazy" decoding="async"><figcaption><b>Academia</b>Piso, anilhas e torre de halteres</figcaption></figure>
+        <figure><img src="img/rev-sala-800.webp" srcset="img/rev-sala-480.webp 480w, img/rev-sala-800.webp 800w, img/rev-sala-1080.webp 1080w" sizes="(max-width:1024px) 50vw, 25vw" width="1080" height="989" alt="Sala com revestimento acústico de parede (imagem ilustrativa)" loading="lazy" decoding="async"><figcaption><b>Salão de festas</b>Revestimento acústico de parede · imagem ilustrativa</figcaption></figure>
       </div>
       <div class="cta">
-        <a class="btn btn-acc js-orc" style="background:var(--acc);border-color:var(--acc);color:#0E1A08" data-o="LP-KIT" data-t="Olá! Vim pelo site da Kasfloor e quero orçamento do Kit Condomínio.&#10;Empreendimento: &#10;Cidade: &#10;Áreas: playground / quadra / academia / salão&#10;Previsão da obra: " href="#">Orçar o Kit Condomínio</a>
-        <a class="btn btn-line" href="#/kit">Ver o que vem no kit <span class="arrow">→</span></a>
+        <a class="btn btn-acc js-orc" data-o="LP-KIT" data-t="Olá! Vim pelo site da Kasfloor e quero orçamento do Kit Condomínio.&#10;Empreendimento: &#10;Cidade: &#10;Áreas: playground / quadra / academia / salão&#10;Previsão da obra: " href="#" rel="nofollow" style="background:var(--acc);border-color:var(--acc);color:#0E1A08">Orçar o Kit Condomínio</a>
+        <a class="btn btn-line" href="kit-condominio/">Ver o que vem no kit <span class="arrow">→</span></a>
       </div>
     </div>
   </section>
@@ -517,21 +131,21 @@ body{overflow-x:clip}
       <div class="mctl">
         <span class="eyebrow">Monte seu piso</span>
         <h2 class="h2">Desenho, cores e espessura.</h2>
-        <p class="lead">Escolha e veja o piso pronto. Arraste para girar e toque numa placa para trocar só ela. No parquinho, a espessura depende da altura do brinquedo mais alto.</p>
-        <div class="g"><h4>Desenho</h4><div class="chips" id="mPat"></div></div>
-        <div class="g gc"><div><h4>Cor 1</h4><div class="sws" id="mC1"></div></div><div><h4>Cor 2</h4><div class="sws" id="mC2"></div></div><div><h4>Cor 3 <small>(opcional)</small></h4><div class="sws" id="mC3"></div></div></div>
-        <div class="g"><h4>Espessura</h4><div class="slide"><input type="range" id="espR" min="0" max="6" step="1" value="3" aria-label="Espessura da placa em milímetros"><div class="ticks" id="espT"></div></div></div>
-        <div class="g"><h4>Placa</h4><div class="chips" id="mPlaca"><button class="chip" type="button" data-v="0.25" aria-pressed="true">50 × 50 cm</button><button class="chip" type="button" data-v="1" aria-pressed="false">100 × 100 cm</button></div></div>
-        <div class="cta"><a class="btn btn-acc js-orc" id="mGo" data-o="LP-SIM" data-t="" href="#">Orçar este piso <span class="arrow">→</span></a><a class="btn btn-line" id="mCalc" href="#/orcamento">Calcular a quantidade</a></div>
+        <p class="lead">Escolha e veja o piso pronto. Gire o piso e toque numa placa para trocar só ela. No parquinho, a espessura depende da altura do brinquedo mais alto.</p>
+        <div class="g"><h3>Desenho</h3><div class="chips" id="mPat" role="group" aria-label="Desenho do piso"></div></div>
+        <div class="g gc"><div><h3>Cor 1</h3><div class="sws" id="mC1" role="group" aria-label="Cor 1"></div></div><div><h3>Cor 2</h3><div class="sws" id="mC2" role="group" aria-label="Cor 2"></div></div><div><h3>Cor 3 <small>(opcional)</small></h3><div class="sws" id="mC3" role="group" aria-label="Cor 3, opcional"></div></div></div>
+        <div class="g"><h3 id="espL">Espessura</h3><div class="slide"><input type="range" id="espR" min="0" max="6" step="1" value="3" aria-labelledby="espL" aria-valuetext="25 milímetros"><div class="ticks" id="espT" aria-hidden="true"></div></div></div>
+        <div class="g"><h3>Placa</h3><div class="chips" id="mPlaca" role="group" aria-label="Tamanho da placa"><button class="chip" type="button" data-v="0.25" aria-pressed="true">50 × 50 cm</button><button class="chip" type="button" data-v="1" aria-pressed="false">100 × 100 cm</button></div></div>
+        <div class="cta"><a class="btn btn-acc js-orc" data-o="LP-SIM" data-t="Olá! Vim pelo site da Kasfloor e quero um orçamento." href="#" rel="nofollow" id="mGo">Orçar este piso <span class="arrow">→</span></a><a class="btn btn-line" id="mCalc" href="calculadora/">Calcular a quantidade</a></div>
       </div>
       <div class="mview">
-        <div class="mboard" id="mBoard" tabindex="0" role="img" aria-label="Simulação do piso em 3D"></div>
-        <b class="mm"><span id="espMM">25</span><small>mm</small><em id="mDesc">Xadrez · Verde e Amarelo</em><em class="sm">Espessura ampliada para ver melhor · cores de referência</em></b>
+        <div class="mboard" id="mBoard"></div>
+        <p class="mm"><span id="espMM">25</span><small>mm</small><em id="mDesc">Xadrez · Verde e Amarelo</em><em class="sm">Espessura ampliada para ver melhor · cores de referência</em></p>
       </div>
     </div>
   </section>
 
-  <section class="dark">
+  <section class="dark" id="orcamento">
     <div class="wrap quick">
       <div>
         <span class="eyebrow">Orçamento sem espera</span>
@@ -539,8 +153,8 @@ body{overflow-x:clip}
         <p class="lead">A calculadora mostra a quantidade de placas e monta o pedido. O vendedor só confirma preço, frete e prazo.</p>
       </div>
       <div>
-        <form id="quick" novalidate>
-          <input id="quickArea" inputmode="decimal" placeholder="Ex.: 48 m²" aria-label="Área em metros quadrados">
+        <form id="quick" action="calculadora/" novalidate>
+          <input id="quickArea" name="area" inputmode="decimal" placeholder="Ex.: 48 m²" aria-label="Área em metros quadrados">
           <button type="submit">Calcular <span class="arrow">→</span></button>
         </form>
         <small>Não sabe a área? Na calculadora dá para informar largura e comprimento.</small>
@@ -552,17 +166,16 @@ body{overflow-x:clip}
     <div class="wrap safe">
       <div>
         <span class="eyebrow">Segurança e normas</span>
-        <h2 class="h2">O documento que o seu projeto exige, na primeira tela.</h2>
-        <p class="lead">Escola, condomínio e prefeitura pedem laudo antes de comprar. Aqui ficam os documentos do piso, prontos para baixar.</p>
-        <div class="cta"><a class="btn btn-line" href="#/seguranca">Ver segurança e normas <span class="arrow">→</span></a></div>
+        <h2 class="h2">O documento que o seu projeto exige.</h2>
+        <p class="lead">Escola, condomínio e prefeitura pedem laudo antes de comprar. A ficha técnica e a cópia do laudo seguem junto com o orçamento.</p>
+        <div class="cta"><a class="btn btn-line" href="normas/">Ver segurança e normas <span class="arrow">→</span></a></div>
       </div>
       <div>
         <div class="docs">
-          <div class="doc"><span class="n">01</span><div><h4>Laudo de altura de queda</h4><p>Piso ensaiado em laboratório conforme a ABNT NBR 16071-3.</p></div></div>
-          <div class="doc"><span class="n">02</span><div><h4>Ficha técnica</h4><p>Medidas, espessuras, peso e composição de cada placa.</p></div></div>
-          <div class="doc"><span class="n">03</span><div><h4>Proposta por escrito</h4><p>Quantidade de placas, frete e prazo, para levar à assembleia ou anexar ao projeto.</p></div></div>
+          <div class="doc"><span class="n" aria-hidden="true">01</span><div><h3>Laudo de altura de queda</h3><p>Piso ensaiado em laboratório conforme a ABNT NBR 16071-3.</p></div></div>
+          <div class="doc"><span class="n" aria-hidden="true">02</span><div><h3>Ficha técnica</h3><p>Medidas, espessuras, peso e composição de cada placa.</p></div></div>
+          <div class="doc"><span class="n" aria-hidden="true">03</span><div><h3>Proposta por escrito</h3><p>Quantidade de placas, frete e prazo, para levar à assembleia ou anexar ao projeto.</p></div></div>
         </div>
-        <p style="margin-top:18px">A ficha técnica e a cópia do laudo seguem junto com o orçamento.</p>
       </div>
     </div>
   </section>
@@ -574,22 +187,21 @@ body{overflow-x:clip}
         <a class="btn btn-line" href="https://www.instagram.com/kasfloor_ecopisos/" target="_blank" rel="noopener">Mais obras no Instagram <span class="arrow">→</span></a>
       </div>
       <div class="works" id="works">
-        <figure><img data-img="kit" alt="Parquinho de condomínio com piso de borracha colorido" loading="lazy"></figure>
-        <figure><img data-img="cond" alt="Parquinho de condomínio com piso de borracha em cores" loading="lazy"></figure>
-        <figure><img data-img="fit" alt="Academia com piso de borracha preto" loading="lazy"></figure>
-        <figure><img data-img="conv" alt="Varanda com piso de borracha sextavado" loading="lazy"></figure>
+        <figure><img src="img/kit-play-800.webp" srcset="img/kit-play-480.webp 480w, img/kit-play-800.webp 800w, img/kit-play-960.webp 960w" sizes="(max-width:1024px) 50vw, 25vw" width="960" height="960" alt="Parquinho de condomínio com piso de borracha colorido" loading="lazy" decoding="async"></figure>
+        <figure><img src="img/play-800.webp" srcset="img/play-480.webp 480w, img/play-800.webp 800w, img/play-900.webp 900w" sizes="(max-width:1024px) 50vw, 25vw" width="900" height="1125" alt="Parquinho com piso de borracha verde" loading="lazy" decoding="async"></figure>
+        <figure><img src="img/acad2-800.webp" srcset="img/acad2-480.webp 480w, img/acad2-800.webp 800w, img/acad2-1080.webp 1080w" sizes="(max-width:1024px) 50vw, 25vw" width="1080" height="1080" alt="Academia com piso de borracha preto" loading="lazy" decoding="async"></figure>
+        <figure><img src="img/conv-500.webp" srcset="img/conv-480.webp 480w, img/conv-500.webp 500w" sizes="(max-width:1024px) 50vw, 25vw" width="500" height="500" alt="Varanda com piso de borracha sextavado" loading="lazy" decoding="async"></figure>
       </div>
     </div>
   </section>
-
 
   <section>
     <div class="wrap">
       <div class="head"><div><span class="eyebrow">Como funciona</span><h2 class="h2">Do cálculo ao pedido, sem cadastro.</h2></div></div>
       <div class="steps">
-        <div class="step"><span class="n">01</span><h3>Você calcula</h3><p>Área, tamanho da placa e espessura. A quantidade sai na hora.</p></div>
-        <div class="step"><span class="n">02</span><h3>Envia o pedido</h3><p>A mensagem vai pronta para o WhatsApp de vendas, com tudo o que você escolheu.</p></div>
-        <div class="step"><span class="n">03</span><h3>Recebe a proposta</h3><p>Um vendedor da fábrica confirma preço, frete e prazo.</p></div>
+        <div class="step"><span class="n" aria-hidden="true">01</span><h3>Você calcula</h3><p>Área, tamanho da placa e espessura. A quantidade sai na hora.</p></div>
+        <div class="step"><span class="n" aria-hidden="true">02</span><h3>Envia o pedido</h3><p>A mensagem vai pronta para o WhatsApp de vendas, com tudo o que você escolheu.</p></div>
+        <div class="step"><span class="n" aria-hidden="true">03</span><h3>Recebe a proposta</h3><p>Um vendedor da fábrica confirma preço, frete e prazo.</p></div>
       </div>
     </div>
   </section>
@@ -605,581 +217,38 @@ body{overflow-x:clip}
           <div><dt>E-mail</dt><dd style="margin:0"><a href="mailto:kasfloor@kasfloor.com.br">kasfloor@kasfloor.com.br</a></dd></div>
         </dl>
         <div class="cta">
-          <a class="btn btn-acc js-orc" style="background:var(--acc);border-color:var(--acc);color:#0E1A08" data-o="LP-ONDE" data-t="Olá! Vim pelo site da Kasfloor e quero um orçamento.&#10;Cidade: &#10;O que precisa: " href="#">Falar com vendas</a>
-          <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=R.+Marin%C3%B3polis%2C+648%2C+Guarulhos+-+SP" target="_blank" rel="noopener">Ver como chegar <span class="arrow">→</span></a>
+          <a class="btn btn-acc js-orc" data-o="LP-ONDE" data-t="Olá! Vim pelo site da Kasfloor e quero um orçamento.&#10;Cidade: &#10;O que precisa: " href="#" rel="nofollow" style="background:var(--acc);border-color:var(--acc);color:#0E1A08">Falar com vendas</a>
+          <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=R.+Marin%C3%B3polis%2C+648%2C+Guarulhos+-+SP" target="_blank" rel="noopener">Ver como chegar <span class="arrow">→</span></a>
         </div>
       </div>
-      <div class="map"><iframe title="Mapa: Kasfloor, Rua Marinópolis, 648, Guarulhos – SP" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=R.+Marin%C3%B3polis,+648+-+Jardim+Presidente+Dutra,+Guarulhos+-+SP&z=16&output=embed"></iframe></div>
+      <div class="map"><button type="button" class="mapbtn" id="mapBtn" data-title="Mapa: Kasfloor, Rua Marinópolis, 648, Guarulhos – SP" data-src="https://www.google.com/maps?q=R.+Marin%C3%B3polis,+648+-+Jardim+Presidente+Dutra,+Guarulhos+-+SP&amp;z=16&amp;output=embed"><span>Rua Marinópolis, 648<br>Guarulhos – SP</span><small>O mapa é do Google e só carrega quando você pedir.</small><i>Mostrar o mapa</i></button></div>
     </div>
   </section>
-</div>
-
-<!-- ================= SEGMENTOS (montados pelo script) ================= -->
-<div class="view" data-view="escolas"></div>
-<div class="view" data-view="condominios"></div>
-<div class="view" data-view="academias"></div>
-<div class="view" data-view="equipamentos"></div>
-<div class="view" data-view="kit"></div>
-<div class="view" data-view="quadras"></div>
-<div class="view" data-view="revestimento"></div>
-
-<!-- ================= SEGURANÇA ================= -->
-<div class="view" data-view="seguranca">
-  <section class="seg" style="padding-bottom:40px">
-    <div class="wrap" style="display:block">
-      <p class="crumb"><a href="#/">Início</a> / Segurança e normas</p>
-      <span class="eyebrow">Segurança e normas</span>
-      <h1 style="margin-top:18px;max-width:18ch">Laudos e documentos do piso Kasfloor.</h1>
-      <p class="lead">O piso de borracha amortece o impacto embaixo dos brinquedos. Esta página reúne os documentos que comprovam o desempenho de cada espessura.</p>
-    </div>
-  </section>
-  <section style="padding-top:20px">
-    <div class="wrap safe">
-      <div>
-        <div class="docs">
-          <div class="doc"><span class="n">01</span><div><h4>Laudo de altura crítica de queda (NBR 16071-3)</h4><p style="margin-top:10px">Ensaio de absorção de impacto conforme a ABNT NBR 16071-3:2021, feito pelo Lab System (relatório nº 1420821, agosto de 2021). A placa de 15 mm ficou dentro do limite da norma para queda livre de até 0,7 m. Um segundo ensaio, de outubro de 2021, com placa de 1,00 × 1,00 m, ficou dentro do limite até 1,7 m. Peça a cópia do laudo ao vendedor.</p></div></div>
-          <div class="doc"><span class="n">02</span><div><h4>Qual espessura usar?</h4><p style="margin-top:10px">Depende da altura do brinquedo mais alto e do local. Informe a altura na calculadora ou no WhatsApp: o vendedor indica a espessura e envia a ficha técnica junto com o orçamento.</p></div></div>
-          <div class="doc"><span class="n">03</span><div><h4>Ficha técnica das placas</h4><p style="margin-top:10px">Placas de 50 × 50 cm e de 1,00 × 1,00 m, de 15 a 50 mm. Granulado de pneu reciclado (borracha SBR) com resina de poliuretano e pigmento, prensado em fábrica. A placa de 1,00 × 1,00 m pesa de 14 kg (15 mm) a 43 kg (50 mm). Tolerância de ±5 mm. Também em peças de encaixe: ossinho, wave, street e romano.</p></div></div>
-        </div>
-      </div>
-      <div>
-        <h3 style="font-size:26px;font-weight:900">Vai especificar o piso em projeto ou licitação?</h3>
-        <p class="lead">Arquitetos, engenheiros e compradores públicos recebem a ficha técnica e o orçamento para anexar ao processo.</p>
-        <div class="cta"><a class="btn btn-acc js-orc" data-o="LP-PRO" data-t="Olá! Vim pelo site da Kasfloor e quero ficha técnica e orçamento para especificar o piso.&#10;Cidade: &#10;Área aproximada (m²): " href="#">Pedir ficha técnica</a></div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<!-- ================= ORÇAMENTO ================= -->
-<div class="view" data-view="orcamento">
-  <section class="seg" style="padding-bottom:30px">
-    <div class="wrap" style="display:block">
-      <p class="crumb"><a href="#/">Início</a> / Orçamento</p>
-      <span class="eyebrow">Calculadora</span>
-      <h1 style="margin-top:18px;max-width:16ch">Monte o seu orçamento.</h1>
-      <p class="lead">Quatro escolhas e o pedido sai pronto. Nada fica salvo nesta página.</p>
-    </div>
-  </section>
-  <section style="padding-top:10px">
-    <div class="wrap calc">
-      <div>
-        <div class="blk"><h3><i>01</i> Onde vai o piso?</h3>
-          <div class="chips" id="cUso">
-            <button class="chip" type="button" data-v="play" aria-pressed="true">Parquinho ou escola</button>
-            <button class="chip" type="button" data-v="cond" aria-pressed="false">Condomínio</button>
-            <button class="chip" type="button" data-v="fit" aria-pressed="false">Academia</button>
-          </div>
-        </div>
-        <div class="blk"><h3><i>02</i> Qual é a área?</h3>
-          <div class="row">
-            <label class="fld">Área (m²)<input id="area" inputmode="decimal" placeholder="48"></label>
-            <span class="or">ou</span>
-            <label class="fld">Largura (m)<input id="larg" inputmode="decimal" placeholder="6"></label>
-            <label class="fld">Comprimento (m)<input id="comp" inputmode="decimal" placeholder="8"></label>
-          </div>
-        </div>
-        <div class="blk"><h3><i>03</i> Placa e espessura</h3>
-          <div class="chips" id="cPlaca">
-            <button class="chip" type="button" data-v="0.25" aria-pressed="true">50 × 50 cm</button>
-            <button class="chip" type="button" data-v="1" aria-pressed="false">100 × 100 cm</button>
-          </div>
-          <div class="chips" id="cEsp"></div>
-          <div id="alturaBox">
-            <p class="hint">Para parquinho, a espessura depende da altura do brinquedo mais alto.</p>
-            <label class="fld" style="margin-top:12px">Brinquedo mais alto
-              <select id="altura" style="width:240px"><option value="">Não sei informar</option><option>até 1 m</option><option>de 1 a 1,5 m</option><option>de 1,5 a 2 m</option><option>acima de 2 m</option></select>
-            </label>
-            <p class="hint" style="margin-top:14px">Com a altura do brinquedo, o vendedor indica a espessura certa.</p>
-          </div>
-        </div>
-        <div class="blk"><h3><i>04</i> Desenho e cores <span style="font:600 14px/1 var(--fb);color:var(--mut)">(opcional)</span></h3>
-          <div class="simg">
-            <div class="board" id="board" role="group" aria-label="Simulação do piso"></div>
-            <div>
-              <div class="g"><h4>Desenho</h4><div class="chips" id="cPat" style="margin-top:0"></div></div>
-              <div class="g"><h4>Cores (até três)</h4><div class="chips" id="cCor" style="margin-top:0"></div></div>
-              <p class="hint">Toque numa placa para trocar só ela. As cores da tela são uma referência.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <aside class="res" aria-live="polite">
-        <h3>Seu pedido</h3>
-        <dl>
-          <div><dt>Uso</dt><dd id="rUso">–</dd></div>
-          <div><dt>Área</dt><dd id="rArea">–</dd></div>
-          <div><dt>Placa</dt><dd id="rPlaca">–</dd></div>
-          <div><dt>Quantidade</dt><dd id="rQtd">–</dd></div>
-          <div><dt>Desenho</dt><dd id="rDes">–</dd></div>
-        </dl>
-        <div class="total"><b id="rTotal">–</b><span id="rNota">Informe a área para ver a quantidade de placas.</span></div>
-        <a class="btn btn-acc js-orc" id="enviar" data-o="LP-CALC" data-t="" href="#">Enviar pedido ao vendedor</a>
-        <a class="btn btn-line js-orc" id="fechar" data-o="LP-PEDIDO" data-t="" href="#" style="border-color:#fff;color:#fff">Quero fechar a compra</a>
-      </aside>
-    </div>
-  </section>
-</div>
 
 </main>
 
 <footer>
   <div class="wrap">
-    <img data-img="logoclaro" alt="Kasfloor">
+    <img src="img/logoclaro-420.webp" width="420" height="129" alt="Kasfloor" loading="lazy">
     <span>© Kasfloor · Rua Marinópolis, 648 – Guarulhos – SP</span>
     <div class="sp">
       <a href="https://www.instagram.com/kasfloor_ecopisos/" target="_blank" rel="noopener">Instagram</a>
       <a href="https://www.facebook.com/Kasfloor.com.br" target="_blank" rel="noopener">Facebook</a>
       <a href="https://www.tiktok.com/@kasfloor" target="_blank" rel="noopener">TikTok</a>
       <a href="https://www.youtube.com/channel/UCKuqsAz4WZ2JAsDCQA7Ky-Q" target="_blank" rel="noopener">YouTube</a>
-      <a href="https://kasfloor.com.br/politica-de-privacidade/" target="_blank" rel="noopener">Política de privacidade</a>
+      <a href="https://kasfloor.com.br/politica-de-privacidade/">Política de privacidade</a>
     </div>
   </div>
 </footer>
 
 <div id="kfck" role="dialog" aria-label="Aviso de cookies">Usamos cookies da Meta (Facebook e Instagram) e do Google para saber de onde vêm nossos clientes e melhorar os anúncios. <a href="https://kasfloor.com.br/politica-de-privacidade/">Política de privacidade</a><div class="bt"><button type="button" class="sim" id="kfckSim">Aceitar</button><button type="button" class="nao" id="kfckNao">Recusar</button></div></div>
 
-<dialog id="pv"><div class="dlg">
+<dialog id="pv" aria-labelledby="pvT"><div class="dlg">
   <span class="tag">Prévia</span>
-  <h3 style="margin-top:14px">No site publicado, este botão abre o WhatsApp de vendas.</h3>
+  <h2 id="pvT" style="margin-top:14px;font-size:24px;font-weight:900">No site publicado, este botão abre o WhatsApp de vendas.</h2>
   <p style="margin-top:10px;color:var(--mut)">A mensagem já sai pronta e a origem fica registrada na planilha do rodízio com o código <code id="pvCode"></code></p>
   <pre id="pvMsg"></pre>
   <button class="btn" type="button" id="pvClose">Fechar</button>
 </div></dialog>
-
-<script>
-(function(){
-  window.kfTrack=function(ev,d,id){ if(!window.fbq) return false; if(id) window.fbq('track',ev,d||{},{eventID:id}); else window.fbq('track',ev,d||{}); return true; };
-  /* ===== CONFIGURAÇÃO (trocar só aqui) ===== */
-  var CFG = {
-    PREVIA: true,          // true = botões só mostram a mensagem; nada de pixel nem Google
-    PIXEL_ID: '938436880889147',   // Pixel da Meta da Kasfloor (só liga depois do "Aceitar")
-    GADS_ID: '',                   // Google Ads: AW-XXXXXXXXX (conta 790-174-7421). Vazio = desligado
-    GADS_LABEL: ''                 // rótulo da conversão "Botão do WhatsApp". Vazio = só carrega a tag
-  };
-  var PREVIA = CFG.PREVIA;
-  var R = '/orcamento.php';
-  // VALORES DE EXEMPLO (R$ por m²). Trocar pela tabela real por espessura. Deixe {} para esconder o valor.
-  var PRECO = {}; // prévia pública: preços escondidos
-  var ESPS = [10,15,20,25,30,40,50];  // espessuras do site no ar (catálogo 2026: 15 a 50 mm)
-  var $ = function(i){ return document.getElementById(i); };
-  var IMG = {logo:'img/logo.png', logoclaro:'img/logoclaro.png', play:'img/play.jpg', cond:'img/cond2.jpg', fit:'img/acad2.jpg', fit3:'img/acad3.jpg', anilha:'img/anilha.jpg', kit:'img/kit-play.jpg', quadra:'img/quadra.jpg', rev:'img/rev-sala.jpg', torre:'img/torre.jpg', play2:'img/play2.jpg', conv:'img/conv.jpg'};
-  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(RM) document.documentElement.classList.add('rm');
-  [].forEach.call(document.querySelectorAll('img[data-img]'),function(i){ i.onload=function(){ i.classList.add('ok'); }; i.src=IMG[i.getAttribute('data-img')]; if(i.complete) i.classList.add('ok'); });
-
-  /* ---------- link do rodízio (mesma regra do site no ar) ---------- */
-  var U=''; try{ U=(new URLSearchParams(location.search).get('utm_content')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,20); }catch(e){}
-  function link(o,t){ if(U){ o=o+'-'+U; t=t+'\n(Anúncio: '+U+')'; } return R+'?o='+encodeURIComponent(o)+'&t='+encodeURIComponent(t); }
-  function ligar(a){
-    if(!PREVIA) a.href = link(a.getAttribute('data-o'), a.getAttribute('data-t'));
-    if(a._on) return; a._on = true;
-    a.addEventListener('click', function(ev){
-      if(!PREVIA){ rastreia(a.getAttribute('data-o')); return; }
-      ev.preventDefault();
-      $('pvCode').textContent = a.getAttribute('data-o') + (U ? '-'+U : '');
-      $('pvMsg').textContent = a.getAttribute('data-t');
-      $('pv').showModal();
-    });
-  }
-  $('pvClose').addEventListener('click', function(){ $('pv').close(); });
-
-  /* ---------- páginas de segmento ---------- */
-  var INI = 'Olá! Vim pelo site da Kasfloor e quero ';
-  var SEG = {
-    escolas:{ n:'Escolas e creches', img:'play', o:'LP-PLAY', calc:'play',
-      h:'Piso de borracha para o parquinho da escola.',
-      p:'Placas e peças de encaixe que amortecem os impactos embaixo dos brinquedos. A escola escolhe as cores e a espessura indicada para a altura de cada brinquedo.',
-      l:[['Espessura','10 a 50 mm'],['Cores','Verde, verde-claro, amarelo, azul, vermelho e preto'],['Onde usar','Embaixo dos brinquedos, no pátio e na área de recreação'],['Documentos','Laudo NBR 16071-3 e ficha técnica, enviados com o orçamento']],
-      t:INI+'orçamento de piso para parquinho.\nCidade: \nÁrea aproximada (m²): ',
-      f:[['Qual espessura a escola precisa?','Depende da altura do brinquedo mais alto. Informe a altura na calculadora e o vendedor indica a espessura.'],['Dá para montar um desenho com as cores da escola?','Sim. Na calculadora você monta o desenho e ele segue junto no pedido.'],['A escola recebe documento do piso?','Sim. Junto com o orçamento seguem a ficha técnica e a cópia do laudo de impacto (NBR 16071-3).']] },
-    condominios:{ n:'Condomínios', img:'cond', o:'LP-COND', calc:'cond',
-      h:'Piso de borracha para o parquinho e a academia do condomínio.',
-      p:'O mesmo piso atende a área das crianças e a sala de ginástica. O síndico recebe a proposta por escrito para levar à assembleia.',
-      l:[['Espessura','10 a 50 mm'],['Placas','50 × 50 e 100 × 100 cm'],['Onde usar','Parquinho, área de lazer e academia do prédio'],['Obra nova','Kit Condomínio: playground, quadra, academia e salão no mesmo pedido'],['Proposta','Por escrito, com quantidade de placas, frete e prazo']],
-      t:INI+'orçamento de piso para condomínio.\nCidade: \nÁrea aproximada (m²): ',
-      f:[['Preciso medir a área antes?','Largura e comprimento bastam. A calculadora faz a conta e mostra a quantidade de placas.'],['O piso serve para parquinho e academia?','Sim. Muda a espessura e o tamanho da placa de cada ambiente.'],['Como apresento para a assembleia?','O vendedor envia a proposta por escrito pelo WhatsApp ou por e-mail.']] },
-    academias:{ n:'Academias e boxes', img:'fit', o:'LP-FIT', calc:'fit',
-      h:'Piso de borracha para peso livre, box e home gym.',
-      p:'Placas para a área de peso livre, o box de crossfit e a sala de treino em casa, direto da fábrica.',
-      l:[['Placas','50 × 50 e 100 × 100 cm'],['Espessura','10 a 50 mm'],['Onde usar','Peso livre, box de crossfit, estúdio e home gym'],['Equipamentos','Anilhas, halteres sextavados e suporte no mesmo pedido']],
-      t:INI+'orçamento de piso para academia.\nCidade: \nÁrea aproximada (m²): ',
-      f:[['Qual placa usar na área de peso livre?','Informe a área e o uso na calculadora. O vendedor indica a espessura para o peso que cai no chão.'],['Vocês vendem para home gym?','Sim. Informe a área na calculadora e o vendedor confirma o pedido.'],['Posso pedir anilhas no mesmo orçamento?','Sim. Anilhas, halteres e suporte saem da mesma fábrica.']] },
-    kit:{ n:'Kit Condomínio', img:'kit', o:'LP-KIT', calc:'cond',
-      h:'As áreas de lazer do condomínio com um fornecedor só.',
-      p:'Para construtoras e condomínios: piso do playground, da quadra e da academia, anilhas e halteres, e revestimento acústico para o salão de festas. Um pedido, um contato e uma entrega, direto da fábrica. Atendemos todo o Brasil.',
-      l:[['Playground','Pisos da linha Play, em placas e peças de encaixe'],['Quadra','Piso modular de plástico virgem, encaixe sem cola'],['Academia','Piso de academia, anilhas de borracha e torre de halteres de 1 a 10 kg'],['Salão de festas','Revestimento acústico de parede'],['Atendimento','Todo o Brasil']],
-      t:INI+'orçamento do Kit Condomínio.\nEmpreendimento: \nCidade: \nÁreas: playground / quadra / academia / salão\nPrevisão da obra: ',
-      f:[['Preciso comprar o kit inteiro?','Não. Escolha só as áreas da sua obra. O vendedor monta a proposta com o que você precisa.'],['Vocês atendem fora de São Paulo?','Sim, atendemos todo o Brasil. Frete e prazo seguem na proposta.'],['A proposta sai por escrito?','Sim. O vendedor envia a proposta por escrito pelo WhatsApp ou por e-mail.']] },
-    quadras:{ n:'Quadras esportivas', img:'quadra', o:'LP-QUADRA', calc:'',
-      h:'Piso modular para quadra esportiva.',
-      p:'Placas de plástico virgem que se encaixam sem cola: dá para montar, desmontar e trocar só uma placa. Para futsal, basquete, vôlei e handebol.',
-      l:[['Material','Plástico virgem'],['Placas','25 × 25, 29 × 29 e 33 × 33 cm'],['Espessura','11 a 12 mm'],['Instalação','Encaixe sem cola, sobre base firme e nivelada']],
-      t:INI+'orçamento de piso modular para quadra.\nCidade: \nMedidas da quadra (m): ',
-      f:[['Precisa de cola?','Não. As placas se encaixam e podem ser desmontadas e levadas para outro lugar.'],['Qual base a quadra precisa?','Uma base firme e nivelada, como um contrapiso de concreto.'],['Quais cores existem?','Pergunte ao vendedor as cores disponíveis no momento do pedido.']] },
-    revestimento:{ n:'Revestimento acústico', img:'rev', rev:true, o:'LP-REV', calc:'',
-      h:'Revestimento acústico de parede.',
-      p:'Placas de borracha para parede, em vários desenhos, para salão de festas, academia, escritório e outros ambientes internos.',
-      l:[['Placa','50 × 50 cm, 8 mm'],['Rendimento','4 placas por m²'],['Desenhos','Labirinto, Vortex, Vetor, Zorro, Abstrato, Onda, Ripado, Canjica, Rampa, Tsunami, Pitágoras, Tijolo e Tijolinho'],['Sextavados','Seta, Anglo e 3D, 21 peças por m²']],
-      t:INI+'orçamento de revestimento acústico.\nCidade: \nÁrea da parede (m²): \nDesenho: ',
-      f:[['Quantas placas vão por m²?','Nas placas de 50 × 50 cm, 4 por m². Nos sextavados, 21 peças por m².'],['As imagens são de obra pronta?','As imagens dos modelos são ilustrativas. Peça ao vendedor fotos do desenho que você escolheu.']],
-      mod:[['img/rev-onda.jpg','Onda'],['img/rev-vetor.jpg','Vetor'],['img/rev-labirinto.jpg','Labirinto'],['img/rev-zorro.jpg','Zorro']] },
-    equipamentos:{ n:'Anilhas e halteres', img:'anilha', prod:true, o:'LP-EQUIP', calc:'',
-      h:'Anilhas, halteres e suporte para a sua academia.',
-      p:'Anilhas de borracha, halteres sextavados e a torre para organizar a sala de treino, no mesmo pedido do piso.',
-      l:[['Anilhas','De borracha'],['Halteres','Sextavados, de 1 a 10 kg'],['Torre de halteres','Completa, com os pares de 1 a 10 kg'],['Pedido','Informe peso e quantidade de cada item']],
-      t:INI+'orçamento de anilhas, halteres ou suporte.\nCidade: \nO que precisa (peso e quantidade): ',
-      f:[['Como informo o que preciso?','Liste o peso e a quantidade de cada item na mensagem. O vendedor responde com preço e prazo.'],['Posso comprar junto com o piso?','Sim. Vai tudo no mesmo pedido.']] }
-  };
-  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-  Object.keys(SEG).forEach(function(k){
-    var s=SEG[k], el=document.querySelector('[data-view="'+k+'"]');
-    el.innerHTML='<section class="seg"><div class="wrap"><div>'+
-      '<p class="crumb"><a href="#/">Início</a> / '+esc(s.n)+'</p>'+
-      '<span class="eyebrow">'+esc(s.n)+'</span>'+
-      '<h1 style="margin-top:18px">'+esc(s.h)+'</h1>'+
-      '<p class="lead">'+esc(s.p)+'</p>'+
-      '<div class="cta">'+(s.calc?'<a class="btn btn-acc" href="#/orcamento?uso='+s.calc+'">Calcular orçamento <span class="arrow">→</span></a>':'')+
-      '<a class="btn '+(s.calc?'btn-line':'btn-acc')+' js-orc" data-o="'+s.o+'" data-t="'+esc(s.t)+'" href="#">Orçar no WhatsApp</a></div>'+
-      '<ul class="list">'+s.l.map(function(i){return '<li><b>'+esc(i[0])+'</b><span>'+esc(i[1])+'</span></li>';}).join('')+'</ul>'+
-      (s.mod?'<div class="models">'+s.mod.map(function(m){return '<figure><img src="'+m[0]+'" alt="Revestimento modelo '+esc(m[1])+'" loading="lazy"><figcaption>'+esc(m[1])+'</figcaption></figure>';}).join('')+'</div><p class="hint">Imagens ilustrativas dos modelos.</p>':'')+
-      '<div class="faq"><h3>Dúvidas comuns</h3>'+s.f.map(function(i){return '<details><summary>'+esc(i[0])+'</summary><p>'+esc(i[1])+'</p></details>';}).join('')+'</div>'+
-      '</div><div class="ph'+(s.prod?' prod':'')+'"><img src="'+IMG[s.img]+'" alt="'+esc(s.n)+(s.rev?' (imagem ilustrativa)':' com produto Kasfloor')+'"></div></div></section>';
-  });
-
-  /* ---------- calculadora ---------- */
-  var st={uso:'play', placa:0.25, esp:25, mexeu:false};
-  var USO={play:'Parquinho ou escola', cond:'Condomínio', fit:'Academia'};
-  var USOMSG={play:'orçamento de piso para parquinho.', cond:'orçamento de piso para condomínio.', fit:'orçamento de piso para academia.'};
-  function num(v){ v=parseFloat(String(v||'').replace(/[^0-9.,]/g,'').replace(',','.')); return isFinite(v)&&v>0?v:0; }
-  function br(n,d){ return n.toLocaleString('pt-BR',{minimumFractionDigits:d||0,maximumFractionDigits:d||0}); }
-  function grupo(id,fn){ $(id).addEventListener('click',function(e){ var b=e.target.closest('.chip,.sw'); if(!b) return; fn(b); }); }
-  function marca(id,v){ [].forEach.call($(id).children,function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-v'))===String(v)); }); }
-  $('cEsp').innerHTML=ESPS.map(function(e){return '<button class="chip" type="button" data-v="'+e+'" aria-pressed="'+(e===st.esp)+'">'+e+' mm</button>';}).join('');
-  grupo('cUso',function(b){ st.uso=b.getAttribute('data-v'); marca('cUso',st.uso); calc(); });
-  grupo('cPlaca',function(b){ st.placa=parseFloat(b.getAttribute('data-v')); marca('cPlaca',st.placa); calc(); });
-  grupo('cEsp',function(b){ st.esp=parseInt(b.getAttribute('data-v'),10); marca('cEsp',st.esp); calc(); });
-  ['area','larg','comp'].forEach(function(i){ $(i).addEventListener('input',function(){ if(i!=='area') $('area').value=''; else { $('larg').value=''; $('comp').value=''; } calc(); }); });
-  $('altura').addEventListener('change',calc);
-
-  /* ---------- simulador de desenho (cores e desenhos do site no ar) ---------- */
-  var COLS=['#2E8B57','#9BD54B','#FFC93C','#2F6FB8','#C8442E','#1C1F1D'], NAMES=['Verde','Verde-claro','Amarelo','Azul','Vermelho','Preto'];
-  var G=8, sel=[0,2], pat='xadrez', lay=[];
-  var PATS={xadrez:['Xadrez',function(r,c,n){return (r+c)%2===0?0:(n===3&&r%2?2:1);}],
-    listras:['Listras',function(r,c,n){return c%n;}],
-    caminho:['Caminho',function(r,c,n){var d=Math.abs(r-c);return n===3?(d===0?2:d===1?1:0):(d<=1?1:0);}],
-    moldura:['Moldura',function(r,c,n){var k=Math.min(r,c,G-1-r,G-1-c);return k===0?1:(n===3&&k===1?2:0);}],
-    liso:['Liso',function(){return 0;}]};
-  function setPat(k){ pat=k; lay=[]; var n=Math.max(2,sel.length); for(var i=0;i<G*G;i++) lay.push(PATS[k][1](Math.floor(i/G),i%G,n)); }
-  function cor(l){ return COLS[sel[Math.min(l,sel.length-1)]]; }
-  function desc(){ var cs=(pat==='liso'?sel.slice(0,1):sel).map(function(i){return NAMES[i];}); return PATS[pat][0]+' · '+(cs.length>1?cs.slice(0,-1).join(', ')+' e '+cs[cs.length-1]:cs[0]); }
-  // as placas viram em onda quando o desenho ou a cor muda
-  function pinta(onda){ [].forEach.call($('board').children,function(t,i){
-    var c=cor(lay[i]);
-    if(!onda || RM || !t.animate){ t.style.backgroundColor=c; return; }
-    var d=(Math.floor(i/G)+i%G)*26;
-    t.animate([{transform:'rotateY(0)'},{transform:'rotateY(90deg)'},{transform:'rotateY(0)'}],{duration:440,delay:d,easing:'ease-in-out'});
-    setTimeout(function(){ t.style.backgroundColor=c; }, d+220);
-  }); }
-  $('board').innerHTML=new Array(G*G+1).join('<button class="tile" type="button" aria-label="Trocar a cor desta placa"></button>');
-  [].forEach.call($('board').children,function(t,i){ t.addEventListener('click',function(){ lay[i]=(lay[i]+1)%sel.length; st.mexeu=true; pinta(); calc(); }); });
-  $('cPat').innerHTML=Object.keys(PATS).map(function(k){return '<button class="chip" type="button" data-v="'+k+'" aria-pressed="'+(k===pat)+'">'+PATS[k][0]+'</button>';}).join('');
-  $('cCor').innerHTML=COLS.map(function(c,i){return '<button class="sw" type="button" data-v="'+i+'" style="background:'+c+'" aria-label="'+NAMES[i]+'" title="'+NAMES[i]+'" aria-pressed="'+(sel.indexOf(i)>=0)+'"></button>';}).join('');
-  grupo('cPat',function(b){ setPat(b.getAttribute('data-v')); marca('cPat',pat); st.mexeu=true; pinta(true); calc(); });
-  grupo('cCor',function(b){ var i=parseInt(b.getAttribute('data-v'),10), p=sel.indexOf(i);
-    if(p>=0){ if(sel.length>1) sel.splice(p,1); } else { if(sel.length>=3) sel.shift(); sel.push(i); }
-    [].forEach.call($('cCor').children,function(x){ x.setAttribute('aria-pressed', sel.indexOf(parseInt(x.getAttribute('data-v'),10))>=0); });
-    setPat(pat); st.mexeu=true; pinta(true); calc(); });
-  setPat(pat); pinta();
-
-  function calc(){
-    var a=num($('area').value), l=num($('larg').value), c=num($('comp').value);
-    if(!a && l && c) a=l*c;
-    var placaTxt=(st.placa===1?'100 × 100 cm':'50 × 50 cm')+', '+st.esp+' mm';
-    var qtd=a?Math.ceil(a/st.placa):0, alt=$('altura').value;
-    $('alturaBox').style.display=(st.uso==='fit')?'none':'';
-    $('rUso').textContent=USO[st.uso];
-    $('rArea').textContent=a?br(a,a%1?1:0)+' m²'+(l&&c?' ('+br(l,l%1?1:0)+' × '+br(c,c%1?1:0)+' m)':''):'–';
-    $('rPlaca').textContent=placaTxt;
-    $('rQtd').textContent=qtd?br(qtd)+' placas':'–';
-    $('rDes').textContent=st.mexeu?desc():'A definir';
-    $('rTotal').textContent=qtd?br(qtd)+(qtd===1?' placa':' placas'):'–'; $('rNota').textContent=a?'O vendedor envia preço, frete e prazo pelo WhatsApp.':'Informe a área para ver a quantidade de placas.';
-    var m=INI+USOMSG[st.uso]+'\nÁrea: '+(a?br(a,a%1?1:0)+' m²':'')+'\nPlaca: '+placaTxt+(qtd?'\nQuantidade estimada: '+br(qtd)+' placas':'')+
-      (st.uso!=='fit'&&alt?'\nBrinquedo mais alto: '+alt:'')+(st.mexeu?'\nDesenho: '+desc():'')+'\nCidade: ';
-    $('enviar').setAttribute('data-t',m); ligar($('enviar'));
-    $('fechar').setAttribute('data-t',m+'\nQuero fechar a compra. Forma de pagamento: '); ligar($('fechar'));
-  }
-
-  /* =====================================================================
-     MOVIMENTO E 3D
-     Tudo depende só da posição da rolagem (p de 0 a 1 em cada cena).
-     ===================================================================== */
-  function clamp(v,a,b){ return v<a?a:v>b?b:v; }
-  function seg(p,a,b){ return clamp((p-a)/(b-a),0,1); }
-  function eo(t){ return 1-Math.pow(1-t,3); }
-  function eio(t){ return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2; }
-  function lerp(a,b,t){ return a+(b-a)*t; }
-  function prog(sc){ var r=sc.getBoundingClientRect(), range=r.height-sc.firstElementChild.offsetHeight; return range>4?clamp((76-r.top)/range,0,1):0; }
-  var FACES='<i class="k"></i><i class="r"></i><i class="l"></i><i class="f"></i><i class="tp"></i>';
-  var GRN='#2E8B57', YEL='#FFC93C';
-
-  /* ---------- cena A ---------- */
-  var A={el:$('sceneA'), floor:$('floor'), tiles:[], lp:-1, mx:0, my:0, tx:0, ty:0, n:-1};
-  A.stage=A.el.firstElementChild;
-  (function(){
-    var N=5, ord=[], r, c;
-    for(r=0;r<N;r++) for(c=0;c<N;c++){
-      var sh=document.createElement('div'); sh.className='shd'; A.floor.appendChild(sh);
-      var el=document.createElement('div'); el.className='t3'; el.innerHTML=FACES; A.floor.appendChild(el);
-      var d=Math.sqrt((r-2)*(r-2)+(c-2)*(c-2)), borda=(r===0||c===0||r===N-1||c===N-1);
-      var t={el:el, sh:sh, r:r, c:c, centro:(r===2&&c===2), delay:.13+d*.085+((r*7+c*13)%5)*.006, spin:((r*5+c*3)%7-3)*9, borda:borda, col:0, fs:0};
-      if(borda) ord.push(t);
-      A.tiles.push(t);
-    }
-    ord.sort(function(a,b){ return Math.atan2(a.r-2,a.c-2)-Math.atan2(b.r-2,b.c-2); });
-    ord.forEach(function(t,i){ t.fs=.67+i/ord.length*.17; });
-  })();
-  function layA(){
-    var W=A.stage.clientWidth, H=A.stage.clientHeight;
-    A.W=W; A.H=H; A.mob=W<900;
-    A.s=Math.round(Math.min(W*.135,H*.15));
-    A.floor.style.setProperty('--s',A.s+'px'); A.floor.style.setProperty('--h',Math.round(A.s*.2)+'px');
-    A.lp=-1;
-  }
-  function updA(t){
-    var p=RM?0:prog(A.el);
-    A.mx+=(A.tx-A.mx)*.06; A.my+=(A.ty-A.my)*.06;
-    if(p===A.lp && p>.34) return; A.lp=p;
-    var s=A.s, W=A.W, H=A.H, m=A.mob, e1=eio(seg(p,0,.3)), sc0=m?2.6:2.6, vivo=RM?0:1-e1;
-    var fx=(m?0:W*.23)*(1-e1), fy=lerp(m?H*.33:H*.03, m?H*.04:-H*.01, e1)+Math.sin(t*1.3)*7*vivo;
-    var sc=lerp(sc0,1,e1), rx=62-5*e1+A.my*5*vivo, rz=-38+16*seg(p,.2,1)+A.mx*9*vivo+Math.sin(t*.5)*2.5*vivo;
-    A.floor.style.transform='translate3d('+fx.toFixed(1)+'px,'+fy.toFixed(1)+'px,0) rotateX('+rx.toFixed(2)+'deg) rotateZ('+rz.toFixed(2)+'deg) scale('+sc.toFixed(3)+')';
-    var o=1-seg(p,.02,.16), hi=$('heroIn');
-    hi.style.opacity=o; hi.style.transform='translateY('+(-(1-o)*46).toFixed(1)+'px)'; hi.style.pointerEvents=o<.4?'none':'';
-    if(m){ var wo=(1-o).toFixed(3); if(wo!==A.wo){ A.wo=wo; A.floor.parentNode.style.opacity=wo; } } else if(A.wo!=null){ A.wo=null; A.floor.parentNode.style.opacity=''; }
-    $('hintA').style.opacity=1-seg(p,0,.05);
-    $('base').style.opacity=seg(p,.05,.2)*.9;
-    var n=0;
-    for(var i=0;i<A.tiles.length;i++){
-      var tl=A.tiles[i], l=tl.centro?1:eo(seg(p,tl.delay,tl.delay+.22)), z=(1-l)*s*6, rot=(1-l)*tl.spin, op=tl.centro?1:seg(p,tl.delay,tl.delay+.04);
-      if(l>.985) n++;
-      if(tl.borda){ var f=seg(p,tl.fs,tl.fs+.09); z+=Math.sin(Math.PI*f)*s*.75; rot+=eio(f)*90; var col=f>.5?1:0;
-        if(col!==tl.col){ tl.col=col; tl.el.style.setProperty('--c',col?YEL:GRN); } }
-      var tf='translate3d('+(tl.c*s+1)+'px,'+(tl.r*s+1)+'px,'+z.toFixed(1)+'px) rotateZ('+rot.toFixed(1)+'deg)';
-      if(tf!==tl.tf){ tl.tf=tf; tl.el.style.transform=tf; }
-      if(op!==tl.op){ tl.op=op; tl.el.style.setProperty('--o',op.toFixed(2)); }
-      var so=tl.centro?'0.8':(l*l*.8).toFixed(2);
-      if(so!==tl.so){ tl.so=so; tl.sh.style.opacity=so; }
-      if(s!==tl.ss){ tl.ss=s; tl.sh.style.transform='translate3d('+(tl.c*s)+'px,'+(tl.r*s)+'px,-1px)'; }
-    }
-    if(n!==A.n){ A.n=n; $('capN').textContent=n+(n===1?' placa':' placas'); $('capM').textContent=br(n*.25,2)+' m² de piso'; }
-    $('capA').style.opacity=seg(p,.1,.2);
-    var e=seg(p,.86,.95), en=$('endA'); en.style.opacity=e; en.style.transform='translateY('+((1-e)*20).toFixed(1)+'px)'; en.style.pointerEvents=e>.6?'auto':'none';
-  }
-  window.addEventListener('mousemove',function(e){ A.tx=(e.clientX/innerWidth-.5)*2; A.ty=(e.clientY/innerHeight-.5)*2; },{passive:true});
-
-  /* ---------- cena B: pneu -> grânulos -> placa (pontos em 3D projetados num canvas) ---------- */
-  var B={el:$('sceneB'), cv:$('cvB'), vis:false, step:-1};
-  B.ctx=B.cv.getContext('2d');
-  function gauss(){ return (Math.random()+Math.random()+Math.random()+Math.random()-2)*.9; }
-  function initB(){
-    var n=innerWidth<900?2600:5600, P=new Float32Array(n*12), i, o, a, ph, cr, sr, u, v, k, q, hx=1.08, hz=.2;
-    for(i=0;i<n;i++){ o=i*12; a=Math.random()*6.2832; ph=Math.random()*6.2832; cr=Math.cos(ph); sr=Math.sin(ph);
-      cr=(cr<0?-1:1)*Math.pow(Math.abs(cr),.55); sr=(sr<0?-1:1)*Math.pow(Math.abs(sr),.55);
-      // pneu: um toro, com os gomos da banda de rodagem na parte de fora
-      P[o]=(1+.34*cr)*Math.cos(a); P[o+1]=(1+.34*cr)*Math.sin(a); P[o+2]=.46*sr;
-      // grânulos soltos
-      P[o+3]=gauss()*1.5; P[o+4]=gauss()*.62-.1; P[o+5]=gauss()*1.1;
-      // placa: uma caixa baixa
-      u=Math.random()*2-1; v=Math.random()*2-1; k=Math.random();
-      if(k<.6){ P[o+6]=u*hx; P[o+7]=v*hx; P[o+8]=hz; q=(Math.abs(u*4-Math.round(u*4))<.07||Math.abs(v*4-Math.round(v*4))<.07)?.55:1; }
-      else if(k<.66){ P[o+6]=u*hx; P[o+7]=v*hx; P[o+8]=-hz; q=.4; }
-      else { var sd=(Math.random()*4)|0, w=(Math.random()*2-1)*hz;
-        if(sd===0){ P[o+6]=u*hx; P[o+7]=-hx; q=.72; } else if(sd===1){ P[o+6]=u*hx; P[o+7]=hx; q=.45; }
-        else if(sd===2){ P[o+6]=hx; P[o+7]=u*hx; q=.58; } else { P[o+6]=-hx; P[o+7]=u*hx; q=.5; }
-        P[o+8]=w; }
-      P[o+9]=Math.random()*.15;
-      P[o+10]=((cr>.55 && (((a*9.55)|0)%2===0 || Math.abs(sr)<.12))?.42:(cr<-.5?.6:1))*(.72+Math.random()*.28);
-      P[o+11]=q*(.8+Math.random()*.2);
-    }
-    B.hx=hx; B.hz=hz;
-    B.P=P; B.n=n; B.thr=new Float32Array(n); for(i=0;i<n;i++) B.thr[i]=Math.random();
-    B.blk=[]; B.grn=[]; for(i=0;i<14;i++){ var g=i/13; B.blk.push('rgb('+Math.round(20+g*84)+','+Math.round(21+g*86)+','+Math.round(23+g*88)+')'); B.grn.push('rgb('+Math.round(14+g*50)+','+Math.round(52+g*118)+','+Math.round(34+g*72)+')'); }
-  }
-  function layB(){ var r=B.cv.getBoundingClientRect(), d=Math.min(2,window.devicePixelRatio||1); B.w=r.width; B.h=r.height; B.cv.width=Math.round(r.width*d); B.cv.height=Math.round(r.height*d); B.d=d; }
-  function updB(t){
-    var p=RM?1:prog(B.el), c=B.ctx, w=B.w, h=B.h, P=B.P, n=B.n, m=Math.min(w,h), D=4.4, F=m*1.42, cxp=w/2, cyp=h*.5, sz0=Math.max(1.7,m*.0058);
-    c.setTransform(B.d,0,0,B.d,0,0); c.clearRect(0,0,w,h);
-    var K=eio(seg(p,.5,.84)), K3=seg(p,.78,.97);
-    var ax=lerp(-.28,-1.0,K), ay=(1-K)*(t*.4+p*5), az=K*(.55+t*.1+p*1.4);
-    var sx=Math.sin(ax), cx=Math.cos(ax), sy=Math.sin(ay), cy=Math.cos(ay), sz=Math.sin(az), cz=Math.cos(az);
-    // sombra no chão
-    var g=c.createRadialGradient(cxp,cyp+m*.4,0,cxp,cyp+m*.4,m*.42); g.addColorStop(0,'rgba(0,0,0,.16)'); g.addColorStop(1,'rgba(0,0,0,0)');
-    c.save(); c.translate(0,(cyp+m*.4)*(1-.22)); c.scale(1,.22); c.fillStyle=g; c.fillRect(cxp-m*.5,cyp+m*.4-m*.5,m,m); c.restore();
-    if(K3>0){ // faces da placa
-      var hx=B.hx, hz=B.hz, V=[], FC=[[0,1,2,3,0,0,-1],[4,5,6,7,0,0,1],[0,1,5,4,0,-1,0],[2,3,7,6,0,1,0],[1,2,6,5,1,0,0],[0,3,7,4,-1,0,0]], j, q;
-      for(j=0;j<8;j++){ var vx=(j===1||j===2||j===5||j===6)?hx:-hx, vy=(j===2||j===3||j===6||j===7)?hx:-hx, vz=j>3?hz:-hz;
-        var a1=vx*cz-vy*sz, b1=vx*sz+vy*cz, a2=a1*cy+vz*sy, c2=-a1*sy+vz*cy, b3=b1*cx-c2*sx, c3=b1*sx+c2*cx, ff=F/(D-c3); V.push([cxp+a2*ff, cyp-b3*ff]); }
-      c.globalAlpha=eio(K3)*.96;
-      for(j=0;j<6;j++){ q=FC[j]; var nx=q[4]*cz-q[5]*sz, ny=q[4]*sz+q[5]*cz, nx2=nx*cy+q[6]*sy, nz2=-nx*sy+q[6]*cy, ny3=ny*cx-nz2*sx, nz3=ny*sx+nz2*cx;
-        if(nz3<=0.02) continue;
-        var lum=clamp(.38+.62*Math.max(0,(-.25*nx2+.55*ny3+.8*nz3)),0,1);
-        c.fillStyle='rgb('+Math.round(20+lum*30)+','+Math.round(64+lum*84)+','+Math.round(42+lum*50)+')';
-        c.beginPath(); c.moveTo(V[q[0]][0],V[q[0]][1]); c.lineTo(V[q[1]][0],V[q[1]][1]); c.lineTo(V[q[2]][0],V[q[2]][1]); c.lineTo(V[q[3]][0],V[q[3]][1]); c.closePath(); c.fill(); }
-      c.globalAlpha=1;
-    }
-    for(var i=0;i<n;i++){ var o=i*12, d=P[o+9], k1=eio(seg(p-d,.22,.46)), k2=eio(seg(p-d,.5,.8)), x, y, z, sol;
-      if(k2>0){ x=lerp(P[o+3],P[o+6],k2); y=lerp(P[o+4],P[o+7],k2); z=lerp(P[o+5],P[o+8],k2); sol=1-k2; }
-      else { x=lerp(P[o],P[o+3],k1); y=lerp(P[o+1],P[o+4],k1); z=lerp(P[o+2],P[o+5],k1); sol=k1; }
-      if(sol>0){ x+=Math.sin(t*1.1+i)*.06*sol; y+=Math.cos(t*.9+i*1.7)*.06*sol; }
-      var x1=x*cz-y*sz, y1=x*sz+y*cz, x2=x1*cy+z*sy, z2=-x1*sy+z*cy, y3=y1*cx-z2*sx, z3=y1*sx+z2*cx;
-      var dep=D-z3, f=F/dep, px=cxp+x2*f, py=cyp-y3*f, size=sz0*D/dep*(1+.35*k2);
-      var sh=clamp(lerp(P[o+10],P[o+11],k2)*(.6+z3*.24),0,1), idx=(sh*13)|0, th=B.thr[i];
-      c.fillStyle=(K3>th && th<.93)?B.grn[idx]:B.blk[idx];
-      c.fillRect(px-size/2,py-size/2,size,size);
-    }
-    var stp=p<.26?0:p<.64?1:2;
-    if(stp!==B.step && !RM){ B.step=stp; [].forEach.call($('stepsB').children,function(li,i){ li.classList.toggle('on',i===stp); }); $('stepsB').setAttribute('data-n',(stp+1)+' / 3'); }
-  }
-
-  /* ---------- Monte seu piso: simulador 3D (mesmo motor da Threebor) + espessura ---------- */
-  var M={c1:0,c2:2,c3:-1,pat:'xadrez',lay:[],bz:45,placa:0.25,G:8};
-  var E={i:3, mm:25, cur:25, shown:-1};
-  function mnc(){ return M.c3>=0?3:2; }
-  function mcol(l){ return COLS[l===0?M.c1:l===1?M.c2:M.c3]; }
-  function msetPat(k){ M.pat=k; M.lay=[]; for(var i=0;i<M.G*M.G;i++) M.lay.push(PATS[k][1](Math.floor(i/M.G),i%M.G,mnc())); }
-  function mdesc(){ var cs=[M.c1,M.c2].concat(M.c3>=0?[M.c3]:[]).filter(function(v,i){return M.pat!=='liso'||i===0;}).map(function(i){return NAMES[i];});
-    var u=cs.filter(function(v,i){return cs.indexOf(v)===i;}); return PATS[M.pat][0]+' · '+(u.length>1?u.slice(0,-1).join(', ')+' e '+u[u.length-1]:u[0]); }
-  var mb=$('mBoard'), mbd;
-  (function(){ var s='<i class="gnd"></i><i class="sx a"></i><i class="sx b"></i><i class="sy a"></i><i class="sy b"></i><i class="bot"></i>';
-    for(var r=0;r<M.G;r++) for(var c=0;c<M.G;c++) s+='<div class="mt" data-i="'+(r*M.G+c)+'" style="left:calc(var(--t)*'+c+');top:calc(var(--t)*'+r+')"></div>';
-    mb.innerHTML='<div class="mbd" id="mbd">'+s+'</div>'; mbd=$('mbd');
-    mb.insertAdjacentHTML('afterend','<span class="mhint">↻ Arraste para girar</span>'); })();
-  var mts=[].slice.call(mb.querySelectorAll('.mt'));
-  function mpaint(onda){ mts.forEach(function(t){ var i=+t.getAttribute('data-i'); t.style.backgroundColor=mcol(M.lay[i]);
-    if(onda&&!RM){ t.classList.remove('pop'); void t.offsetWidth; t.style.animationDelay=((Math.floor(i/M.G)+i%M.G)*26)+'ms'; t.classList.add('pop'); } });
-    $('mDesc').textContent=mdesc(); mb.setAttribute('aria-label','Simulação do piso em 3D: '+mdesc()+', '+E.mm+' mm. Use as setas para girar.'); }
-  function mk(){ mbd.style.setProperty('--k',Math.min(1.25,mb.clientWidth/430).toFixed(3)); }
-  if('ResizeObserver' in window) new ResizeObserver(mk).observe(mb); else window.addEventListener('resize',mk);
-  // a calculadora usa o mesmo desenho, cores, espessura e placa
-  function msync(){ sel=[M.c1,M.c2].concat(M.c3>=0?[M.c3]:[]); pat=M.pat; lay=M.lay.slice(); st.esp=E.mm; st.placa=M.placa; st.mexeu=true;
-    marca('cPat',pat); [].forEach.call($('cCor').children,function(x){ x.setAttribute('aria-pressed', sel.indexOf(parseInt(x.getAttribute('data-v'),10))>=0); });
-    marca('cEsp',st.esp); marca('cPlaca',st.placa); pinta(); calc(); }
-  function mmsg(){ var t=INI+'um orçamento deste piso:\nDesenho: '+mdesc()+'\nEspessura: '+E.mm+' mm\nPlaca: '+(M.placa===1?'100 × 100 cm':'50 × 50 cm')+'\nCidade: \nÁrea aproximada (m²): ';
-    $('mGo').setAttribute('data-t',t); ligar($('mGo')); }
-  var avisou=false;
-  function mudou(){ mmsg(); msync(); if(!avisou){ avisou=true; if(window.kfTrack) window.kfTrack('CustomizeProduct',{content_name:'LP-SIM'}); } }
-  mts.forEach(function(t){ t.addEventListener('click',function(){ if(mb.dragged) return; var i=+t.getAttribute('data-i'); M.lay[i]=(M.lay[i]+1)%mnc(); t.style.backgroundColor=mcol(M.lay[i]);
-    if(!RM){ t.classList.remove('pop'); void t.offsetWidth; t.style.animationDelay='0ms'; t.classList.add('pop'); } $('mDesc').textContent=mdesc(); mudou(); }); });
-  (function(el){ var x0=0,on=false; el.dragged=false;
-    el.addEventListener('pointerdown',function(e){ x0=e.clientX; on=true; el.dragged=false; });
-    el.addEventListener('pointermove',function(e){ if(!on) return; var dx=e.clientX-x0; if(!el.dragged&&Math.abs(dx)<5) return;
-      if(!el.dragged){ el.dragged=true; try{ el.setPointerCapture(e.pointerId); }catch(_){} } x0=e.clientX; M.bz-=dx*.5; mbd.style.setProperty('--bz',M.bz+'deg'); });
-    var fim=function(){ on=false; setTimeout(function(){ el.dragged=false; },0); }; el.addEventListener('pointerup',fim); el.addEventListener('pointercancel',fim);
-    el.addEventListener('keydown',function(e){ var k={ArrowLeft:-12,ArrowRight:12}[e.key]; if(k){ e.preventDefault(); M.bz-=k; mbd.style.setProperty('--bz',M.bz+'deg'); } });
-  })(mb);
-  $('mPat').innerHTML=Object.keys(PATS).map(function(k){return '<button class="chip" type="button" data-v="'+k+'" aria-pressed="'+(k===M.pat)+'">'+PATS[k][0]+'</button>';}).join('');
-  grupo('mPat',function(b){ msetPat(b.getAttribute('data-v')); marca('mPat',M.pat); mpaint(true); mudou(); });
-  function msw(id,get,set,opt){ $(id).innerHTML=(opt?'<button type="button" class="none" aria-pressed="'+(get()<0)+'" data-c="-1" aria-label="Nenhuma (só 2 cores)" title="Nenhuma">✕</button>':'')+
-      COLS.map(function(c,i){return '<button type="button" style="background:'+c+'" aria-label="'+NAMES[i]+'" title="'+NAMES[i]+'" aria-pressed="'+(i===get())+'" data-c="'+i+'"></button>';}).join('');
-    $(id).addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; set(+b.getAttribute('data-c'));
-      [].forEach.call($(id).children,function(x){ x.setAttribute('aria-pressed',x===b); }); msetPat(M.pat); mpaint(true); mudou(); }); }
-  msw('mC1',function(){return M.c1;},function(v){M.c1=v;}); msw('mC2',function(){return M.c2;},function(v){M.c2=v;}); msw('mC3',function(){return M.c3;},function(v){M.c3=v;},true);
-  grupo('mPlaca',function(b){ M.placa=parseFloat(b.getAttribute('data-v')); marca('mPlaca',M.placa); mudou(); });
-  $('espT').innerHTML=ESPS.map(function(e){ return '<span>'+e+'</span>'; }).join('');
-  function setEsp(i){ E.i=i; E.mm=ESPS[i]; $('espR').value=i; $('mCalc').href='#/orcamento?esp='+E.mm; mmsg(); }
-  $('espR').addEventListener('input',function(){ E.auto=true; setEsp(parseInt(this.value,10)); mudou(); });
-  msetPat(M.pat); mpaint(false); setEsp(3);
-  function updE(t){
-    if(Math.abs(E.mm-E.cur)<.05 && E.done) return;
-    E.cur=RM?E.mm:E.cur+(E.mm-E.cur)*.16; E.done=Math.abs(E.mm-E.cur)<.05;
-    // espessura ampliada para aparecer na tela (de 8 px a 26 px)
-    mbd.style.setProperty('--bh',(4+E.cur*.44).toFixed(1)+'px');
-    var s=Math.round(E.cur); if(s!==E.shown){ E.shown=s; $('espMM').textContent=s; }
-  }
-
-  /* ---------- entradas, contador e paralaxe ---------- */
-  function split(el){ var i=0; (function w(node){ [].slice.call(node.childNodes).forEach(function(ch){
-    if(ch.nodeType===3){ var fr=document.createDocumentFragment(); ch.nodeValue.split(/(\s+)/).forEach(function(tk){
-        if(!tk) return; if(/^\s+$/.test(tk)){ fr.appendChild(document.createTextNode(' ')); return; }
-        var o=document.createElement('span'); o.className='w'; var s=document.createElement('span'); s.style.setProperty('--i',i++); s.textContent=tk; o.appendChild(s); fr.appendChild(o); });
-      node.replaceChild(fr,ch); }
-    else if(ch.nodeType===1) w(ch); }); })(el); }
-  if(!RM) split($('h1'));
-  var works=[].slice.call(document.querySelectorAll('#works img'));
-  function updW(){ var vh=innerHeight; works.forEach(function(im,i){ var r=im.parentNode.getBoundingClientRect(); if(r.bottom<0||r.top>vh) return;
-    var k=((r.top+r.height/2)-vh/2)/vh; im.style.transform='translate3d(0,'+(-8+k*(i%2?-7:7)).toFixed(2)+'%,0)'; }); }
-  if(!RM && 'IntersectionObserver' in window){
-    var sels='.head,.path,.doc,.step,.works figure,.fill,.quick>div,.fab>*,.facts>div,.kitg figure,.mctl';
-    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{threshold:.12, rootMargin:'0px 0px -6% 0px'});
-    [].forEach.call(document.querySelectorAll('.view[data-view=""] '+sels.split(',').join(',.view[data-view=""] ')),function(el){
-      var sib=el.parentNode.children, k=[].indexOf.call(sib,el); el.style.setProperty('--d',(Math.min(k,5)*.08)+'s'); el.classList.add('rv'); io.observe(el); });
-    var once=new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; once.unobserve(e.target);
-      if(e.target.id==='monte' && !E.auto){ setEsp(0); setTimeout(function(){ if(!E.auto) setEsp(6); },650); setTimeout(function(){ if(!E.auto) setEsp(3); },1600); }
-      if(e.target.id==='cnt'){ var t0=performance.now(); (function up(now){ var k=clamp((now-t0)/1100,0,1); e.target.textContent=Math.round(22*eo(k)); if(k<1) requestAnimationFrame(up); })(t0); }
-    }); },{threshold:.5});
-    once.observe($('monte')); once.observe($('cnt'));
-    new IntersectionObserver(function(es){ B.vis=es[0].isIntersecting; },{rootMargin:'10% 0px'}).observe(B.el);
-  } else { B.vis=true; }
-
-  var home=document.querySelector('.view[data-view=""]'), homeOn=false, bar=$('bar');
-  function tick(now){
-    var t=now/1000;
-    if(homeOn){ updA(t); if(B.vis) updB(t); updE(t); if(!RM) updW(); }
-    var mx=document.documentElement.scrollHeight-innerHeight; bar.style.transform='scaleX('+(mx>0?clamp(scrollY/mx,0,1):0).toFixed(4)+')';
-    requestAnimationFrame(tick);
-  }
-  function medir(){ layA(); layB(); E.done=false; }
-  window.addEventListener('resize',medir);
-
-  /* ---------- navegação entre páginas ---------- */
-  function rota(){
-    var h=location.hash.replace(/^#\/?/,''), q='', i=h.indexOf('?');
-    if(i>=0){ q=h.slice(i+1); h=h.slice(0,i); }
-    var v=document.querySelector('.view[data-view="'+h.replace(/[^a-z]/g,'')+'"]') || home;
-    [].forEach.call(document.querySelectorAll('.view'),function(x){ x.classList.toggle('on', x===v); });
-    [].forEach.call(document.querySelectorAll('.nav a'),function(a){ if(a.getAttribute('href')==='#/'+v.getAttribute('data-view')) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
-    $('nav').classList.remove('open'); $('burger').setAttribute('aria-expanded','false');
-    if(v.getAttribute('data-view')==='orcamento' && q){ try{ var s=new URLSearchParams(q);
-      if(USO[s.get('uso')]){ st.uso=s.get('uso'); marca('cUso',st.uso); }
-      var e=parseInt(s.get('esp'),10); if(ESPS.indexOf(e)>=0){ st.esp=e; marca('cEsp',st.esp); }
-      if(num(s.get('area'))){ $('area').value=String(num(s.get('area'))).replace('.',','); $('larg').value=''; $('comp').value=''; } }catch(err){} }
-    homeOn=(v===home);
-    calc(); window.scrollTo(0,0);
-    if(homeOn) medir();
-  }
-  window.addEventListener('hashchange',rota);
-  $('burger').addEventListener('click',function(){ var o=$('nav').classList.toggle('open'); this.setAttribute('aria-expanded',o); });
-  $('quick').addEventListener('submit',function(e){ e.preventDefault(); var a=num($('quickArea').value); location.hash='#/orcamento'+(a?'?area='+a:''); });
-  [].forEach.call(document.querySelectorAll('.js-orc'),ligar);
-  /* ---------- cookies, Pixel da Meta e Google Ads (só no site publicado) ---------- */
-  function rastreia(o){
-    var id='kf'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-    if(window.kfTrack('Contact',{content_name:o},id+'-c')){
-      var ja=false; try{ ja=sessionStorage.getItem('kf_compra')==='1'; }catch(x){}
-      if(!ja && window.kfTrack('Purchase',{content_name:o,content_type:'product',currency:'BRL',value:0},id+'-p')){ try{ sessionStorage.setItem('kf_compra','1'); }catch(x){} } }
-    if(window.gtag && CFG.GADS_ID && CFG.GADS_LABEL) window.gtag('event','conversion',{send_to:CFG.GADS_ID+'/'+CFG.GADS_LABEL});
-  }
-  (function(){
-    var box=$('kfck'), K='kf_cookies';
-    function ler(){ try{ return localStorage.getItem(K); }catch(e){ return null; } }
-    function gravar(v){ try{ localStorage.setItem(K,v); }catch(e){} }
-    function carregar(){
-      if(PREVIA) return; // na prévia nada é carregado
-      if(/^\d{10,20}$/.test(CFG.PIXEL_ID) && !window.fbq){
-        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-        window.fbq('init',CFG.PIXEL_ID); window.fbq('track','PageView'); }
-      if(/^AW-\d+$/.test(CFG.GADS_ID) && !window.gtag){
-        var s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+CFG.GADS_ID; document.head.appendChild(s);
-        window.dataLayer=window.dataLayer||[]; window.gtag=function(){ window.dataLayer.push(arguments); }; window.gtag('js',new Date()); window.gtag('config',CFG.GADS_ID); }
-    }
-    var c=ler(); if(c==='sim') carregar(); else if(c!=='nao') box.style.display='block';
-    $('kfckSim').onclick=function(){ gravar('sim'); box.style.display='none'; carregar(); };
-    $('kfckNao').onclick=function(){ gravar('nao'); box.style.display='none'; };
-  })();
-
-  initB(); rota(); requestAnimationFrame(tick);
-})();
-</script>
 </body>
 </html>

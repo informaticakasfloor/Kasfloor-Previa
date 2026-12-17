@@ -1,0 +1,41 @@
+# Kasfloor: trecho para colar no .htaccess da pasta do site (cPanel), ACIMA do bloco do WordPress.
+# Não substitui o .htaccess atual: os links curtos e os redirecionamentos 301 que já existem continuam.
+# Conferir antes de subir: não pode existir pasta /orcamento/ (kasfloor.com.br/orcamento é link curto).
+
+# 1) Compactar texto (páginas, CSS, JS) no envio
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml text/plain application/xml
+</IfModule>
+
+# 2) Guardar no navegador o que não muda (CSS e JS têm ?v= no nome: quando mudam, o navegador baixa de novo)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 10 minutes"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType font/woff "access plus 1 year"
+  ExpiresByType application/font-woff "access plus 1 year"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/x-icon "access plus 30 days"
+</IfModule>
+<IfModule mod_mime.c>
+  AddType font/woff .woff
+  AddType image/webp .webp
+</IfModule>
+
+# 3) Cabeçalhos de segurança (a política de conteúdo já vai dentro de cada página)
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), camera=(), microphone=()"
+</IfModule>
+
+# 4) Páginas antigas -> páginas novas (trocar os 301 que hoje mandam para /#produtos e /#orcamento).
+#    As linhas certas dependem do .htaccess que está no ar: listar os 301 atuais e apontar cada um para a página nova:
+#    piso para playground/escola -> /piso-para-escola/      condomínio -> /piso-para-condominio/
+#    academia/crossfit           -> /piso-para-academia/    quadra     -> /piso-para-quadra/
+#    revestimento                -> /revestimento-acustico/ anilhas/halteres -> /anilhas-e-halteres/
+#    orçamento/contato           -> /calculadora/           normas/laudo -> /normas/
