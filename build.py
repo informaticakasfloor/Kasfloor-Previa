@@ -281,7 +281,6 @@ def pagina_inicio():
         <div class="g"><h3>Desenho</h3><div class="chips" id="mPat" role="group" aria-label="Desenho do piso"></div></div>
         <div class="g gc"><div><h3>Cor 1</h3><div class="sws" id="mC1" role="group" aria-label="Cor 1"></div></div><div><h3>Cor 2</h3><div class="sws" id="mC2" role="group" aria-label="Cor 2"></div></div><div><h3>Cor 3 <small>(opcional)</small></h3><div class="sws" id="mC3" role="group" aria-label="Cor 3, opcional"></div></div></div>
         <div class="g"><h3 id="espL">Espessura</h3><div class="slide"><input type="range" id="espR" min="0" max="6" step="1" value="3" aria-labelledby="espL" aria-valuetext="25 milímetros"><div class="ticks" id="espT" aria-hidden="true"></div></div></div>
-        <div class="g"><h3>Placa</h3><div class="chips" id="mPlaca" role="group" aria-label="Tamanho da placa"><button class="chip" type="button" data-v="0.25" aria-pressed="true">50 × 50 cm</button><button class="chip" type="button" data-v="1" aria-pressed="false">100 × 100 cm</button></div></div>
         <div class="cta">{orc('LP-SIM', INI + 'um orçamento.', 'Orçar este piso <span class="arrow">→</span>', 'btn btn-acc', ' id="mGo"')}<a class="btn btn-line" id="mCalc" href="calculadora/">Calcular a quantidade</a></div>
       </div>
       <div class="mview">

@@ -166,15 +166,13 @@
   function atual() {
     $('espMM').textContent = sim.S.mm; $('mDesc').textContent = sim.desc();
     $('espR').setAttribute('aria-valuetext', sim.S.mm + ' milímetros');
-    $('mGo').setAttribute('data-t', KF.INI + 'um orçamento deste piso:\nDesenho: ' + sim.desc() + '\nEspessura: ' + sim.S.mm + ' mm\nPlaca: ' + sim.placaTxt() + '\nCidade: \nÁrea aproximada (m²): ');
+    $('mGo').setAttribute('data-t', KF.INI + 'um orçamento deste piso:\nDesenho: ' + sim.desc() + '\nEspessura: ' + sim.S.mm + ' mm\nCidade: \nÁrea aproximada (m²): ');
     KF.ligar($('mGo'));
     $('mCalc').href = 'calculadora/?' + sim.query();
   }
   function mudou() { atual(); if (!avisou) { avisou = true; KF.track('CustomizeProduct', { content_name: 'LP-SIM' }); } }
   function setEsp(i, quieto) { $('espR').value = i; sim.setEsp(KF.ESPS[i], quieto); if (quieto) atual(); }
   $('espR').addEventListener('input', function () { auto = false; setEsp(parseInt(this.value, 10)); });
-  $('mPlaca').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return;
-    [].forEach.call(this.children, function (x) { x.setAttribute('aria-pressed', x === b); }); sim.setPlaca(parseFloat(b.getAttribute('data-v'))); });
   $('mBoard').addEventListener('pointerdown', function () { auto = false; });
   setEsp(3, true);
   // quando a seção aparece, a espessura vai de 10 a 50 e volta, para mostrar que mexe

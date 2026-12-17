@@ -118,9 +118,9 @@ async def main():
                     await cabe(page, 'mBoard', pg, nome)
                     await page.click('#mPat [data-v=listras]'); await page.click('#mC3 [data-v="3"]')
                     await page.evaluate("const r = document.getElementById('espR'); r.value = 6; r.dispatchEvent(new Event('input'))")
-                    await page.click('#mPlaca [data-v="1"]')
+                    if await page.locator('#mPlaca').count(): falha(pg, 'o tamanho da placa voltou para o simulador da página inicial (não muda o desenho)')
                     msg = await page.get_attribute('#mGo', 'data-t')
-                    for parte in ['Desenho: Listras · Verde, Amarelo e Azul', 'Espessura: 50 mm', 'Placa: 100 × 100 cm']:
+                    for parte in ['Desenho: Listras · Verde, Amarelo e Azul', 'Espessura: 50 mm']:
                         if parte not in msg: falha(pg, f'{nome}: mensagem do simulador sem "{parte}"')
                     if (await page.text_content('#espMM')) != '50': falha(pg, f'{nome}: número da espessura não mudou')
                     bh = await page.evaluate("getComputedStyle(document.querySelector('#mBoard .mbd')).getPropertyValue('--bh')")
@@ -143,8 +143,8 @@ async def main():
                     # o desenho chega na calculadora
                     await page.goto(base + href + '&area=48'); await page.wait_for_timeout(500)
                     if (await page.text_content('#rDes')).strip() != 'Listras · Verde, Amarelo e Azul': falha('calculadora/', f'{nome}: desenho não chegou ({await page.text_content("#rDes")})')
-                    if (await page.text_content('#rTotal')).strip() != '48 placas': falha('calculadora/', f'{nome}: conta errada ({await page.text_content("#rTotal")})')
-                    if 'Quantidade estimada: 48 placas' not in await page.get_attribute('#enviar', 'data-t'): falha('calculadora/', f'{nome}: mensagem sem a quantidade')
+                    if (await page.text_content('#rTotal')).strip() != '192 placas': falha('calculadora/', f'{nome}: conta errada ({await page.text_content("#rTotal")})')
+                    if 'Quantidade estimada: 192 placas' not in await page.get_attribute('#enviar', 'data-t'): falha('calculadora/', f'{nome}: mensagem sem a quantidade')
                 # ---- calculadora sozinha ----
                 if pg == 'calculadora/':
                     await cabe(page, 'cBoard', pg, nome)
