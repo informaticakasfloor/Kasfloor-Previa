@@ -121,8 +121,10 @@ section{padding:96px 0}
 .gridB{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center;height:100%}
 .sceneB .h2{max-width:14ch}
 .stepsB{list-style:none;margin:34px 0 0;padding:0;border-top:2px solid var(--ink)}
-.stepsB li{display:grid;grid-template-columns:54px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);opacity:.32;transition:opacity .4s}
-.stepsB li.on{opacity:1}
+.stepsB li{display:grid;grid-template-columns:54px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);color:#666C62;transition:color .4s}
+.stepsB li.on{color:var(--ink)}
+.stepsB li:not(.on) b,.stepsB li:not(.on) p{color:#666C62}
+.stepsB li:not(.on) h3{font-weight:700}
 .stepsB b{font:900 26px/1 var(--fh);color:var(--acc-d)}
 .stepsB h3{font-size:21px;font-weight:900}
 .stepsB p{color:var(--mut);font-size:15.5px;margin-top:4px}
@@ -412,3 +414,8 @@ footer .cnpj{font-size:13.5px}
 p.mm{margin:0}
 .list a,.doc a,.hint a{color:var(--acc-d);font-weight:700}
 [hidden]{display:none!important}
+.mview{min-height:600px}.mboard{bottom:176px}.mrot{bottom:150px}
+@media (max-width:1024px){.mview{min-height:470px}}
+@media (max-width:760px){.mview{min-height:300px}.mboard{bottom:78px}.mrot{bottom:80px}}
+.calc .mview{min-height:470px}
+@media (max-width:760px){.calc .mview{min-height:340px}}

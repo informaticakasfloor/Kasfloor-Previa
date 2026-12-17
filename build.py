@@ -630,6 +630,7 @@ if PREVIA:
     grava('robots.txt', 'User-agent: *\nDisallow: /\n')
 else:
     urls = [''] + ORDEM + ['normas/', 'calculadora/']
+    grava('robots.txt', 'User-agent: *\nAllow: /\nDisallow: /orcamento.php\nDisallow: /pre-venda.php\nDisallow: /proposta.php\n\nSitemap: ' + DOMINIO + 'sitemap.xml\n')
     grava('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + ''.join(f'  <url><loc>{DOMINIO}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
 print('ok', MODO, '->', SAIDA, '|', len(paginas), 'páginas')

@@ -11,6 +11,25 @@ PAGINAS = ['', 'kit-condominio/', 'piso-para-escola/', 'piso-para-condominio/', 
            'revestimento-acustico/', 'anilhas-e-halteres/', 'normas/', 'calculadora/']
 PROIBIDO = [r'R\$', r'A preencher', r'isolamento acústico', r'antichama', r'não propaga', r'\bdecib', r'\bdB\b', r'maior fabricante',
             r'frete grátis', r'pedido mínimo', r'845\b', r'\braspa', r'garantia de \d']
+CONTRASTE = r"""() => {
+  const lum = c => { const a = c.map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126*a[0] + .7152*a[1] + .0722*a[2]; };
+  const parse = s => { const m = s.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(',').map(parseFloat); return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1]; };
+  const out = []; const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (w.nextNode()) {
+    const t = w.currentNode.nodeValue.trim(); if (!t) continue;
+    const el = w.currentNode.parentElement; const cs = getComputedStyle(el);
+    if (!el.offsetParent || cs.visibility === 'hidden' || el.closest('dialog,[aria-hidden=true],#kfck,.skip,figure,.path .ph,.sceneA,.kitg')) continue;
+    let bg = null, img = false, op = 1, e = el;
+    while (e) { const s = getComputedStyle(e); op *= +s.opacity; if (s.backgroundImage !== 'none') img = true; const b = parse(s.backgroundColor); if (!bg && b && b[3] > .95) bg = b; e = e.parentElement; }
+    if (img || op < .05) continue; if (!bg) bg = [255, 255, 255, 1];
+    const fg = parse(cs.color); if (!fg) continue;
+    const a = fg[3] * op; const f = [0, 1, 2].map(i => fg[i] * a + bg[i] * (1 - a));
+    const L1 = lum(f), L2 = lum(bg); const r = (Math.max(L1, L2) + .05) / (Math.min(L1, L2) + .05);
+    const px = parseFloat(cs.fontSize), big = px >= 24 || (px >= 18.66 && +cs.fontWeight >= 700);
+    if (r < (big ? 3 : 4.5)) out.push(r.toFixed(2) + ' "' + t.slice(0, 28) + '" (' + el.tagName.toLowerCase() + ')');
+  }
+  return [...new Set(out)];
+}"""
 CHROME = os.environ.get('CHROME', '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome')
 falhas = []
 
@@ -54,6 +73,10 @@ async def main():
                 if ids: falha(pg, f'{nome}: id repetido {ids}')
                 semnome = await page.evaluate("[...document.querySelectorAll('a,button,input,select,textarea')].filter(e => e.offsetParent && !(e.innerText || '').trim() && !e.getAttribute('aria-label') && !e.getAttribute('aria-labelledby') && !e.closest('label') && !e.title && !(e.id && document.querySelector('label[for=\"' + e.id + '\"]')) && !e.querySelector('img[alt]:not([alt=\"\"])')).map(e => e.outerHTML.slice(0, 80))")
                 if semnome: falha(pg, f'{nome}: controle sem nome acessível: {semnome[:3]}')
+                await page.add_style_tag(content='*,*::before,*::after{transition:none!important;animation:none!important}')
+                await page.evaluate("document.querySelectorAll('.rv').forEach(e => e.classList.add('in'))")
+                fraco = await page.evaluate(CONTRASTE)
+                if fraco: falha(pg, f'{nome}: texto com pouco contraste: {fraco[:4]}')
                 # links internos têm de existir
                 for h in set(await page.evaluate("[...document.querySelectorAll('a[href]')].map(a => a.href)")):
                     if h.startswith(base):
@@ -94,6 +117,8 @@ async def main():
                     if await page.evaluate("document.querySelector('#mBoard .mt[data-i=\"0\"]').style.backgroundColor") != 'rgb(255, 201, 60)': falha(pg, f'{nome}: Enter não trocou a cor da placa')
                     await page.keyboard.press('ArrowRight')
                     if await page.evaluate("document.activeElement.dataset.i") != '1': falha(pg, f'{nome}: seta não andou pelo tabuleiro')
+                    em_cima = await page.evaluate("""() => { const r = document.getElementById('espMM').getBoundingClientRect(); let n = 0; for (let x = r.left + 1; x < r.right; x += 6) for (let y = r.top + 1; y < r.bottom; y += 6) if (document.elementsFromPoint(x, y).some(e => e.closest('#mBoard .mbd') && !e.classList.contains('gnd') && !e.classList.contains('mbd'))) n++; return n; }""")
+                    if em_cima: falha(pg, f'{nome}: o número da espessura ficou em cima do piso ({em_cima} pontos)')
                     href = await page.get_attribute('#mCalc', 'href')
                     if 'des=listras' not in href or 'esp=50' not in href or 'lay=' not in href: falha(pg, f'{nome}: link da calculadora sem o desenho ({href})')
                     if MODO == 'previa':
@@ -144,6 +169,16 @@ async def main():
                 for e in erros: falha(pg, f'{nome}: erro no navegador: {e[:160]}')
                 await page.close()
             await ctx.close()
+        # ---- sem JavaScript: o conteúdo aparece e os botões de orçamento continuam funcionando ----
+        sem = await b.new_context(viewport={'width': 390, 'height': 844}, java_script_enabled=False)
+        for pg in ['', 'piso-para-escola/', 'kit-condominio/']:
+            page = await sem.new_page(); await page.goto(base + pg, wait_until='load')
+            invis = await page.locator('main h1, main h2, main p.lead').evaluate_all("els => els.filter(e => { const s = getComputedStyle(e); return s.visibility === 'hidden' || +s.opacity < 1; }).length")
+            if invis: falha(pg, f'sem JavaScript: {invis} título(s) ou texto(s) invisíveis')
+            hrefs = await page.locator('.js-orc').evaluate_all("els => els.map(a => a.getAttribute('href'))")
+            if MODO == 'producao' and not all((h or '').startswith('/orcamento.php?o=LP-') for h in hrefs): falha(pg, 'sem JavaScript: botão de orçamento sem link do rodízio')
+            await page.close()
+        await sem.close()
         await b.close()
     srv.shutdown()
     print(f'\n{len(PAGINAS)} páginas x 2 telas ({MODO}):', 'TUDO CERTO' if not falhas else f'{len(falhas)} FALHA(S)')
