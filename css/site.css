@@ -337,6 +337,7 @@ dialog::backdrop{background:rgba(15,16,18,.7)}
 .gc{display:flex;flex-wrap:wrap;gap:22px}
 .sws{display:flex;flex-wrap:wrap;gap:6px}
 body{overflow-x:clip}
+@supports not (overflow:clip){html,body{overflow-x:hidden}}  /* Safari antigo (iOS 15 e abaixo) não conhece clip */
 .sceneA .stage,.sceneB .stage{overflow:hidden}
 .sws button{width:38px;height:38px;border:2px solid #fff;outline:1px solid var(--line);cursor:pointer;padding:0;transition:transform .15s var(--ease)}
 .sws button:hover{transform:translateY(-2px)}
