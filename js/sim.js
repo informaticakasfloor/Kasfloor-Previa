@@ -46,7 +46,13 @@
     function espessura() { bd.style.setProperty('--bh', (4 + S.mm * .44).toFixed(1) + 'px'); } // ampliada para aparecer na tela
     function gira(d) { S.bz += d; bd.style.setProperty('--bz', S.bz + 'deg'); }
     function mudou() { S.mexeu = true; if (o.onChange) o.onChange(self); }
-    function escala() { bd.style.setProperty('--k', Math.min(1.25, board.clientWidth / 430).toFixed(3)); }
+    /* o piso tem de caber inteiro na área, em qualquer giro: a maior largura é a diagonal do tabuleiro */
+    function escala() {
+      var T = parseFloat(getComputedStyle(bd).getPropertyValue('--t')) || 44, d = G * T * 1.4142, W = board.clientWidth, H = board.clientHeight;
+      if (!W || !H) return;
+      var k = Math.min(1.25, .94 * W / d, .96 * H / (d * .59 + 22));
+      bd.style.setProperty('--k', Math.max(.35, k).toFixed(3));
+    }
     if ('ResizeObserver' in window) new ResizeObserver(escala).observe(board); else addEventListener('resize', escala);
 
     /* toque numa placa troca só ela; setas andam pelo tabuleiro */

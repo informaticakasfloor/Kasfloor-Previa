@@ -30,6 +30,20 @@ CONTRASTE = r"""() => {
   }
   return [...new Set(out)];
 }"""
+CABE = """(id) => { const b = document.getElementById(id), v = b.closest('.mview').getBoundingClientRect(), m = b.getBoundingClientRect(); let l = 1e9, r = -1e9, t = 1e9, bo = -1e9;
+  b.querySelectorAll('.mt, .sx, .sy').forEach(e => { const q = e.getBoundingClientRect(); l = Math.min(l, q.left); r = Math.max(r, q.right); t = Math.min(t, q.top); bo = Math.max(bo, q.bottom); });
+  return Math.round(Math.min(l - v.left, v.right - r, t - v.top, m.bottom - bo)); }"""
+
+
+async def cabe(page, idb, pg, nome):
+    """O piso 3D tem de aparecer inteiro (sem cantos cortados), parado e depois de girar."""
+    await page.evaluate("(i) => document.getElementById(i).scrollIntoView({block: 'center'})", idb); await page.wait_for_timeout(500)
+    for passo in ('parado', 'girado'):
+        sobra = await page.evaluate(CABE, idb)
+        if sobra < 2: falha(pg, f'{nome}: o piso 3D está cortado ({passo}, sobra {sobra} px)')
+        await page.evaluate("(i) => document.getElementById(i).closest('.mview').querySelector('.mrot button').click()", idb); await page.wait_for_timeout(600)
+
+
 CHROME = os.environ.get('CHROME', '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome')
 falhas = []
 
@@ -101,6 +115,7 @@ async def main():
                 # ---- página inicial: simulador ----
                 if pg == '':
                     await page.evaluate("document.getElementById('monte').scrollIntoView()"); await page.wait_for_timeout(2300)
+                    await cabe(page, 'mBoard', pg, nome)
                     await page.click('#mPat [data-v=listras]'); await page.click('#mC3 [data-v="3"]')
                     await page.evaluate("const r = document.getElementById('espR'); r.value = 6; r.dispatchEvent(new Event('input'))")
                     await page.click('#mPlaca [data-v="1"]')
@@ -132,6 +147,7 @@ async def main():
                     if 'Quantidade estimada: 48 placas' not in await page.get_attribute('#enviar', 'data-t'): falha('calculadora/', f'{nome}: mensagem sem a quantidade')
                 # ---- calculadora sozinha ----
                 if pg == 'calculadora/':
+                    await cabe(page, 'cBoard', pg, nome)
                     if (await page.text_content('#rDes')).strip() != 'A definir': falha(pg, f'{nome}: desenho devia começar "A definir"')
                     await page.fill('#larg', '6'); await page.fill('#comp', '8,5')
                     if (await page.text_content('#rTotal')).strip() != '204 placas': falha(pg, f'{nome}: 6 x 8,5 m devia dar 204 placas de 50 cm ({await page.text_content("#rTotal")})')
