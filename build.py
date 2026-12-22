@@ -241,7 +241,7 @@ def pagina_inicio():
     <div class="wrap">
       <div class="head">
         <div><span class="eyebrow">Kit Condomínio · para construtoras</span><h2 class="h2">As áreas de lazer do condomínio com um fornecedor só.</h2></div>
-        <p class="lead" style="margin:0">Um pedido, um contato e uma entrega, direto da fábrica. Escolha só as áreas da sua obra. Atendemos todo o Brasil.</p>
+        <p class="lead" style="margin:0">Um pedido e um contato, direto da fábrica. Escolha só as áreas da sua obra. Atendemos todo o Brasil.</p>
       </div>
       <div class="kitg">
         <figure>{img(R, 'kit-play', 'Playground de condomínio com piso de borracha colorido', K4)}<figcaption><b>Playground</b>Pisos da linha Play</figcaption></figure>
@@ -425,7 +425,7 @@ SEG = {
         titulo='Kit Condomínio para construtoras: playground, quadra, academia e salão | Kasfloor',
         desc='Kit Condomínio Kasfloor para construtoras: piso do playground, da quadra e da academia, anilhas, halteres e revestimento acústico do salão. Um fornecedor, direto da fábrica, para todo o Brasil.',
         h='As áreas de lazer do condomínio com um fornecedor só.',
-        p='Para construtoras e condomínios: piso do playground, da quadra e da academia, anilhas e halteres, e revestimento acústico para o salão de festas. Um pedido, um contato e uma entrega, direto da fábrica. Atendemos todo o Brasil.',
+        p='Para construtoras e condomínios: piso do playground, da quadra e da academia, anilhas e halteres, e revestimento acústico para o salão de festas. Um pedido e um contato, direto da fábrica. Atendemos todo o Brasil.',
         l=[('Playground', '<a href="../piso-para-escola/">Pisos da linha Play</a>, em placas e peças de encaixe'), ('Quadra', '<a href="../piso-para-quadra/">Piso modular</a> de plástico virgem, encaixe sem cola'), ('Academia', '<a href="../piso-para-academia/">Piso de academia</a>, anilhas de borracha e <a href="../anilhas-e-halteres/">torre de halteres</a> de 1 a 10 kg'), ('Salão de festas', '<a href="../revestimento-acustico/">Revestimento acústico</a> de parede'), ('Atendimento', 'Todo o Brasil')],
         t=INI + 'orçamento do Kit Condomínio.\nEmpreendimento: \nCidade: \nÁreas: playground / quadra / academia / salão\nPrevisão da obra: ',
         f=[('Preciso comprar o kit inteiro?', 'Não. Escolha só as áreas da sua obra. O vendedor monta a proposta com o que você precisa.'), ('Vocês atendem fora de São Paulo?', 'Sim, atendemos todo o Brasil. Frete e prazo seguem na proposta.'), ('A proposta sai por escrito?', 'Sim. O vendedor envia a proposta por escrito pelo WhatsApp ou por e-mail.')],
