@@ -26,7 +26,7 @@ CONFIG = {
 }
 for _k in ('GADS_ID', 'GADS_LABEL', 'FORM_URL'):   # dá para testar sem editar o arquivo: KF_FORM_URL=/proposta.php python3 build.py producao
     CONFIG[_k] = os.environ.get('KF_' + _k, CONFIG[_k])
-CNPJ = ''   # razão social e CNPJ que vendem (Márcio confirma). Vazio = não aparece no rodapé
+CNPJ = 'Kasfloor Pisos Industria e Comercio LTDA · CNPJ 50.097.282/0001-65'   # confirmado pelo Gabriel em 22/12 (cartão CNPJ). Vazio = não aparece no rodapé
 
 CFGTXT = '/* Kasfloor: configuração do site. Gerado pelo build.py (não editar aqui; editar CONFIG no build.py). */\nwindow.KF_CFG = ' + json.dumps(CONFIG, indent=2) + ';\n'
 import hashlib as _h
@@ -241,7 +241,7 @@ def pagina_inicio():
     <div class="wrap">
       <div class="head">
         <div><span class="eyebrow">Kit Condomínio · para construtoras</span><h2 class="h2">As áreas de lazer do condomínio com um fornecedor só.</h2></div>
-        <p class="lead" style="margin:0">Um pedido e um contato, direto da fábrica. Escolha só as áreas da sua obra. Atendemos todo o Brasil.</p>
+        <p class="lead" style="margin:0">Tudo que você precisa em 1 contato e 1 pedido, direto da fábrica. Escolha só as áreas da sua obra. Atendemos todo o Brasil.</p>
       </div>
       <div class="kitg">
         <figure>{img(R, 'kit-play', 'Playground de condomínio com piso de borracha colorido', K4)}<figcaption><b>Playground</b>Pisos da linha Play</figcaption></figure>
@@ -425,7 +425,7 @@ SEG = {
         titulo='Kit Condomínio para construtoras: playground, quadra, academia e salão | Kasfloor',
         desc='Kit Condomínio Kasfloor para construtoras: piso do playground, da quadra e da academia, anilhas, halteres e revestimento acústico do salão. Um fornecedor, direto da fábrica, para todo o Brasil.',
         h='As áreas de lazer do condomínio com um fornecedor só.',
-        p='Para construtoras e condomínios: piso do playground, da quadra e da academia, anilhas e halteres, e revestimento acústico para o salão de festas. Um pedido e um contato, direto da fábrica. Atendemos todo o Brasil.',
+        p='Para construtoras e condomínios: piso do playground, da quadra e da academia, anilhas e halteres, e revestimento acústico para o salão de festas. Tudo que você precisa em 1 contato e 1 pedido, direto da fábrica. Atendemos todo o Brasil.',
         l=[('Playground', '<a href="../piso-para-escola/">Pisos da linha Play</a>, em placas e peças de encaixe'), ('Quadra', '<a href="../piso-para-quadra/">Piso modular</a> de plástico virgem, encaixe sem cola'), ('Academia', '<a href="../piso-para-academia/">Piso de academia</a>, anilhas de borracha e <a href="../anilhas-e-halteres/">torre de halteres</a> de 1 a 10 kg'), ('Salão de festas', '<a href="../revestimento-acustico/">Revestimento acústico</a> de parede'), ('Atendimento', 'Todo o Brasil')],
         t=INI + 'orçamento do Kit Condomínio.\nEmpreendimento: \nCidade: \nÁreas: playground / quadra / academia / salão\nPrevisão da obra: ',
         f=[('Preciso comprar o kit inteiro?', 'Não. Escolha só as áreas da sua obra. O vendedor monta a proposta com o que você precisa.'), ('Vocês atendem fora de São Paulo?', 'Sim, atendemos todo o Brasil. Frete e prazo seguem na proposta.'), ('A proposta sai por escrito?', 'Sim. O vendedor envia a proposta por escrito pelo WhatsApp ou por e-mail.')],
