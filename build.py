@@ -26,7 +26,7 @@ CONFIG = {
 }
 for _k in ('GADS_ID', 'GADS_LABEL', 'FORM_URL'):   # dá para testar sem editar o arquivo: KF_FORM_URL=/proposta.php python3 build.py producao
     CONFIG[_k] = os.environ.get('KF_' + _k, CONFIG[_k])
-CNPJ = 'Kasfloor Pisos Industria e Comercio LTDA · CNPJ 50.097.282/0001-65'   # confirmado pelo Gabriel em 22/12 (cartão CNPJ). Vazio = não aparece no rodapé
+CNPJ = 'Kasfloor Pisos Indústria e Comércio LTDA · CNPJ 50.097.282/0001-65'   # confirmado pelo Gabriel em 22/12 (cartão CNPJ). Vazio = não aparece no rodapé
 
 CFGTXT = '/* Kasfloor: configuração do site. Gerado pelo build.py (não editar aqui; editar CONFIG no build.py). */\nwindow.KF_CFG = ' + json.dumps(CONFIG, indent=2) + ';\n'
 import hashlib as _h
