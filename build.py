@@ -240,7 +240,7 @@ def pagina_inicio():
   <section class="dark kitsec" id="kit">
     <div class="wrap">
       <div class="head">
-        <div><span class="eyebrow">Kit Condomínio · para construtoras</span><h2 class="h2">As áreas de lazer do condomínio com um fornecedor só.</h2></div>
+        <div><span class="eyebrow">Kit Condomínio · para condomínios e construtoras</span><h2 class="h2">As áreas de lazer do condomínio com um fornecedor só.</h2></div>
         <p class="lead" style="margin:0">Tudo que você precisa em 1 contato e 1 pedido, direto da fábrica. Escolha só as áreas da sua obra. Atendemos todo o Brasil.</p>
       </div>
       <div class="kitg">
@@ -422,8 +422,8 @@ SEG = {
         f=[('Como informo o que preciso?', 'Liste o peso e a quantidade de cada item na mensagem. O vendedor responde com preço e prazo.'), ('Posso comprar junto com o piso?', 'Sim. Vai tudo no mesmo pedido.')],
         alt='Torre de halteres sextavados em academia'),
     'kit-condominio/': dict(n='Kit Condomínio', img='kit-play', o='LP-KIT', calc='cond', form=True,
-        titulo='Kit Condomínio para construtoras: playground, quadra, academia e salão | Kasfloor',
-        desc='Kit Condomínio Kasfloor para construtoras: piso do playground, da quadra e da academia, anilhas, halteres e revestimento acústico do salão. Um fornecedor, direto da fábrica, para todo o Brasil.',
+        titulo='Kit Condomínio: playground, quadra, academia e salão | Kasfloor',
+        desc='Kit Condomínio Kasfloor para condomínios e construtoras: piso do playground, da quadra e da academia, anilhas, halteres e revestimento acústico do salão. Um fornecedor, direto da fábrica, para todo o Brasil.',
         h='As áreas de lazer do condomínio com um fornecedor só.',
         p='Para construtoras e condomínios: piso do playground, da quadra e da academia, anilhas e halteres, e revestimento acústico para o salão de festas. Tudo que você precisa em 1 contato e 1 pedido, direto da fábrica. Atendemos todo o Brasil.',
         l=[('Playground', '<a href="../piso-para-escola/">Pisos da linha Play</a>, em placas e peças de encaixe'), ('Quadra', '<a href="../piso-para-quadra/">Piso modular</a> de plástico virgem, encaixe sem cola'), ('Academia', '<a href="../piso-para-academia/">Piso de academia</a>, anilhas de borracha e <a href="../anilhas-e-halteres/">torre de halteres</a> de 1 a 10 kg'), ('Salão de festas', '<a href="../revestimento-acustico/">Revestimento acústico</a> de parede'), ('Atendimento', 'Todo o Brasil')],
@@ -442,7 +442,7 @@ def formulario():
     return f'''
   <section class="dark" id="proposta">
     <div class="wrap">
-      <span class="eyebrow">Para construtoras</span>
+      <span class="eyebrow">Para construtoras e condomínios</span>
       <h2 class="h2">Prefere receber a proposta por e-mail?</h2>
       <p class="lead">Informe os dados da obra. Um vendedor responde com a proposta por escrito.</p>
       <form class="pform" id="pform" novalidate>
